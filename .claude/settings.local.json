@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/55859/.claude/**)",
+      "Bash(echo $HOME; ls -la \"$HOME/.claude\" 2>/dev/null)",
+      "Bash(gh api *)",
+      "WebFetch(domain:api.github.com)",
+      "Bash(mkdir -p ~/.claude/skills/frontend-design)",
+      "Bash(curl -sL https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md -o ~/.claude/skills/frontend-design/SKILL.md)",
+      "Bash(curl -sL https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/LICENSE.txt -o ~/.claude/skills/frontend-design/LICENSE.txt)"
+    ]
+  }
+}

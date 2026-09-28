@@ -1,0 +1,26 @@
+/* Panorama Ceará — spacing + grid tokens */
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* Editorial page grid */
+  --page-width: 1240px;
+  --page-height: 1754px; /* A4 @ ~150dpi — standard print/PDF page */
+  --page-margin: 84px;
+  --grid-columns: 12; /* @kind other */
+  --grid-gutter: 22px;
+
+  /* Hairline weights */
+  --rule-hair: 1px;
+  --rule-medium: 2px;
+  --rule-heavy: 3px;
+}

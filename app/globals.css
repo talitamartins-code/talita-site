@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  /* Quiet Luxury Editorial palette — 5 colors, applied consistently */
+  --color-ink: #262626; /* texto */
+  --color-petrol: #22343b; /* primária */
+  --color-cream: #f7f5f2; /* off-white */
+  --color-stone: #d8d2c8; /* greige */
+  --color-accent: #8a7156; /* bronze fosco */
+
+  /* Nova direção de arte editorial (Talita Martins Advocacia Patrimonial) —
+     aplicada a partir da Home; demais páginas migram nas próximas entregas. */
+  --color-tm-navy: #0f1b29;
+  --color-tm-charcoal: #1a1a1a;
+  --color-tm-offwhite: #f9f8f6;
+  --color-tm-mist: #f5f4f0;
+  --color-tm-sand: #ece9e4;
+  --color-tm-linen: #f2f0ec;
+  --color-tm-gold: #c5a059;
+  --color-tm-gold-dark: #b38e46;
+  --color-tm-warmgray: #4a4640;
+  --color-tm-mutedgray: #8a8378;
+  --color-tm-hairline: #e4e1d8;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --space-8: 128px;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-petrol: var(--color-petrol);
+  --color-cream: var(--color-cream);
+  --color-stone: var(--color-stone);
+  --color-accent: var(--color-accent);
+
+  --color-tm-navy: var(--color-tm-navy);
+  --color-tm-charcoal: var(--color-tm-charcoal);
+  --color-tm-offwhite: var(--color-tm-offwhite);
+  --color-tm-mist: var(--color-tm-mist);
+  --color-tm-sand: var(--color-tm-sand);
+  --color-tm-linen: var(--color-tm-linen);
+  --color-tm-gold: var(--color-tm-gold);
+  --color-tm-gold-dark: var(--color-tm-gold-dark);
+  --color-tm-warmgray: var(--color-tm-warmgray);
+  --color-tm-mutedgray: var(--color-tm-mutedgray);
+  --color-tm-hairline: var(--color-tm-hairline);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-instrument);
+
+  --font-tm-serif: var(--font-playfair);
+  --font-tm-script: var(--font-cormorant);
+  --font-tm-sans: var(--font-montserrat);
+  --font-tm-body: var(--font-inter);
+
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-7: var(--space-7);
+  --spacing-8: var(--space-8);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.hairline {
+  border-color: rgb(38 38 38 / 0.12);
+}
