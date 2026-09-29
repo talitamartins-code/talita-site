@@ -56,9 +56,7 @@
   .tm-btn-light:hover { background: #F9F8F6 !important; color: #0F1B29 !important; }
   .tm-link-gold:hover { color: #7D6331 !important; border-color: #7D6331 !important; }
   .tm-img-zoom { transition: transform 0.6s ease; }
-  .tm-solucao-card:hover .tm-img-zoom,
-  .tm-insight-card:hover .tm-img-zoom { transform: scale(1.05) !important; }
-  .tm-insight-card:hover h3 { color: #7D6331 !important; }
+  .tm-solucao-card:hover .tm-img-zoom { transform: scale(1.05); }
   .tm-footer-link:hover { color: #F9F8F6 !important; }
   .tm-footer-bottom-link:hover { color: #D1D5DB !important; }
 
@@ -80,7 +78,6 @@
     .tm-sobre-img-main { min-height: 380px !important; }
 
 
-    .tm-insights-grid { grid-template-columns: 1fr !important; }
 
     .tm-menu-toggle { display: flex !important; order: 2; }
     .tm-lang-switch { order: 3; }
@@ -182,6 +179,29 @@
     .tm-quote-main { padding: 36px 0; }
     .tm-quote-side { border-left: 0; border-top: 1px solid #E4E1D8; }
     .tm-quote-side blockquote, .tm-quote-side blockquote + blockquote { padding: 32px 0; }
+  }
+
+  /* Insights: um artigo em destaque e uma lista com datas */
+  .tm-ins-row { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .tm-ins-img { overflow: hidden; }
+  .tm-ins-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tm-ins-feature { display: flex; flex-direction: column; gap: 18px; color: inherit; }
+  .tm-ins-feature .tm-ins-img { aspect-ratio: 16/10; }
+  .tm-ins-feature h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; color: #1A1A1A; margin: 0; text-wrap: balance; transition: color 0.3s ease; }
+  .tm-ins-feature p { font-family: 'Newsreader', serif; font-weight: 300; font-size: 16.5px; line-height: 1.7; color: #4a4640; margin: 0; max-width: 620px; }
+  .tm-ins-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 0.2em; color: #7A6337; font-weight: 500; }
+  .tm-ins-meta time { font-family: 'Newsreader', serif; font-size: 14px; letter-spacing: 0; color: #6D675F; font-weight: 400; }
+  .tm-ins-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #1A1A1A; }
+  .tm-ins-list a { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 20px; padding: 22px 0; border-bottom: 1px solid #E4E1D8; color: inherit; }
+  .tm-ins-list .tm-ins-img { aspect-ratio: 1; }
+  .tm-ins-list h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 21px; line-height: 1.2; color: #1A1A1A; margin: 8px 0 0; text-wrap: balance; transition: color 0.3s ease; }
+  .tm-ins-feature:hover h3, .tm-ins-list a:hover h3 { color: #7D6331; }
+  .tm-ins-feature:hover .tm-img-zoom, .tm-ins-list a:hover .tm-img-zoom { transform: scale(1.05); }
+  @media (max-width: 860px) {
+    .tm-ins-row { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  }
+  @media (max-width: 480px) {
+    .tm-ins-list a { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; }
   }
 
   /* Scroll-reveal */
@@ -447,52 +467,45 @@
   </section>
 
   <!-- SECTION 6: INSIGHTS -->
-  <section id="insights" class="reveal" style="background:#F2F0EC; padding:110px clamp(24px,6vw,96px) 100px; display:flex; flex-direction:column; gap:64px;">
+  <section id="insights" class="reveal" style="background:#F2F0EC; padding:110px clamp(24px,6vw,96px) 100px; display:flex; flex-direction:column; gap:56px;">
 
-    <div style="display:flex; flex-direction:column; align-items:center; gap:20px; text-align:center; align-self:center;">
-      <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(30px,3.4vw,44px); line-height:1.28; color:#1A1A1A; margin:0; max-width:760px;">Market Intelligence for Wealth Decisions.</h2>
-      <div style="width:44px; height:1px; background:#C5A059;"></div>
-      <span style="font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.28em; color:#7D6331; font-weight:500;">LEGAL ANALYSIS AND UPDATES FOR BUYERS, INVESTORS, AND FOREIGN NATIONALS.</span>
+    <div class="tm-sec-head">
+      <div class="tm-sec-top"><span class="tm-sec-label">INSIGHTS</span><span class="tm-sec-rule" aria-hidden="true"></span><a href="insights/index.html" class="tm-sec-link">ALL ARTICLES →</a></div>
+      <h2>Market Intelligence for Wealth Decisions.</h2>
+      <p class="tm-sec-lede">Legal analysis and updates for buyers, investors, and foreign nationals.</p>
     </div>
 
-    <div class="tm-insights-grid reveal-stagger" style="display:grid; grid-template-columns:repeat(3,1fr); gap:48px;">
-
-      <!-- Card 01 -->
-      <div class="tm-insight-card" style="display:flex; flex-direction:column; gap:22px;">
-        <div style="width:100%; aspect-ratio:4/3; overflow:hidden;">
-          <img src="../assets/resInsight01.webp" alt="Editorial photo: dunes and beachfront land in Ceará" class="tm-img-zoom" style="width:100%; height:100%; object-fit:cover; display:block;">
-        </div>
-        <span style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.2em; color:#7A6337; font-weight:500;">TITLE SECURITY</span>
-        <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:23px; line-height:1.32; color:#1A1A1A; margin:0; min-height:122px; transition:color 0.3s ease;">Real Estate Due Diligence for Beachfront Land in Ceará: How to Mitigate Environmental and Title Risks.</h3>
-        <p style="font-family:'Newsreader',serif; font-weight:300; font-size:16px; line-height:1.7; color:#4a4640; margin:0; min-height:112px; text-wrap:balance;">An in-depth look at checking marine-land boundaries, environmental permits, and the importance of a full title search before acquiring luxury coastal properties.</p>
-        <a href="insights/due-diligence-terrenos-praia.html" class="tm-link-gold" style="display:inline-flex; align-items:center; gap:10px; font-family:'Montserrat',sans-serif; font-size:11.5px; letter-spacing:0.15em; color:#1A1A1A; text-decoration:none; border-bottom:1px solid #C5A059; padding-bottom:4px; align-self:flex-start; margin-top:auto; padding-top:4px; transition:color 0.3s ease;">READ THE ANALYSIS <span>→</span></a>
-      </div>
-
-      <!-- Card 02 -->
-      <div class="tm-insight-card" style="display:flex; flex-direction:column; gap:22px;">
-        <div style="width:100%; aspect-ratio:4/3; overflow:hidden;">
-          <img src="../assets/resInsight02.webp" alt="Editorial photo: contemporary seaside skyline" class="tm-img-zoom" style="width:100%; height:100%; object-fit:cover; display:block;">
-        </div>
-        <span style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.2em; color:#7A6337; font-weight:500;">INTERNATIONAL INVESTMENT</span>
-        <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:23px; line-height:1.32; color:#1A1A1A; margin:0; min-height:122px; transition:color 0.3s ease;">Real Estate Acquisition by Foreigners in Brazil: A Guide to Foreign-Exchange Compliance and Central Bank Registration.</h3>
-        <p style="font-family:'Newsreader',serif; font-weight:300; font-size:16px; line-height:1.7; color:#4a4640; margin:0; min-height:112px; text-wrap:balance;">A strategic step-by-step for bringing in capital legally, obtaining a taxpayer ID, structuring the RDE-IED registration, and securing tax compliance for global buyers.</p>
-        <a href="insights/aquisicao-imoveis-estrangeiros.html" class="tm-link-gold" style="display:inline-flex; align-items:center; gap:10px; font-family:'Montserrat',sans-serif; font-size:11.5px; letter-spacing:0.15em; color:#1A1A1A; text-decoration:none; border-bottom:1px solid #C5A059; padding-bottom:4px; align-self:flex-start; margin-top:auto; padding-top:4px; transition:color 0.3s ease;">READ THE ANALYSIS <span>→</span></a>
-      </div>
-
-      <!-- Card 03 -->
-      <div class="tm-insight-card" style="display:flex; flex-direction:column; gap:22px;">
-        <div style="width:100%; aspect-ratio:4/3; overflow:hidden;">
-          <img src="../assets/resInsight03.webp" alt="Editorial photo: concrete and natural light, luxury architecture" class="tm-img-zoom" style="width:100%; height:100%; object-fit:cover; display:block;">
-        </div>
-        <span style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.2em; color:#7A6337; font-weight:500;">ESTATE PLANNING</span>
-        <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:23px; line-height:1.32; color:#1A1A1A; margin:0; min-height:122px; transition:color 0.3s ease;">Family Holding Companies in High-End Asset Management: Protection and Tax-Efficient Succession.</h3>
-        <p style="font-family:'Newsreader',serif; font-weight:300; font-size:16px; line-height:1.7; color:#4a4640; margin:0; min-height:112px; text-wrap:balance;">How structuring governance vehicles can reduce tax exposure and secure the continuity of family real estate wealth.</p>
-        <a href="insights/holding-familiar-patrimonial.html" class="tm-link-gold" style="display:inline-flex; align-items:center; gap:10px; font-family:'Montserrat',sans-serif; font-size:11.5px; letter-spacing:0.15em; color:#1A1A1A; text-decoration:none; border-bottom:1px solid #C5A059; padding-bottom:4px; align-self:flex-start; margin-top:auto; padding-top:4px; transition:color 0.3s ease;">READ THE ANALYSIS <span>→</span></a>
-      </div>
-
+    <div class="tm-ins-row">
+      <a href="insights/due-diligence-terrenos-praia.html" class="tm-ins-feature">
+        <div class="tm-ins-img"><img src="../assets/resInsight01.webp" alt="Editorial photo: dunes and beachfront land in Ceará" class="tm-img-zoom" width="1448" height="1086" loading="lazy"></div>
+        <div class="tm-ins-meta"><span>TITLE SECURITY</span><time datetime="2026-08-04">August 4, 2026</time></div>
+        <h3>Real Estate Due Diligence for Beachfront Land in Ceará: How to Mitigate Environmental and Title Risks.</h3>
+        <p>An in-depth look at checking marine-land boundaries, environmental permits, and the importance of a full title search before acquiring luxury coastal properties.</p>
+      </a>
+      <ul class="tm-ins-list">
+        <li><a href="insights/aquisicao-imoveis-estrangeiros.html">
+          <div class="tm-ins-img"><img src="../assets/resInsight02.webp" alt="Editorial photo: contemporary seaside skyline" class="tm-img-zoom" width="881" height="500" loading="lazy"></div>
+          <div>
+            <div class="tm-ins-meta"><span>INTERNATIONAL INVESTMENT</span><time datetime="2026-08-04">August 4, 2026</time></div>
+            <h3>Real Estate Acquisition by Foreigners in Brazil</h3>
+          </div>
+        </a></li>
+        <li><a href="insights/holding-familiar-patrimonial.html">
+          <div class="tm-ins-img"><img src="../assets/resInsight03.webp" alt="Editorial photo: concrete and natural light, luxury architecture" class="tm-img-zoom" width="1448" height="1086" loading="lazy"></div>
+          <div>
+            <div class="tm-ins-meta"><span>ESTATE PLANNING</span><time datetime="2026-08-04">August 4, 2026</time></div>
+            <h3>Family Holding Companies in High-End Asset Management</h3>
+          </div>
+        </a></li>
+        <li><a href="insights/clausulas-contrato-compra-venda.html">
+          <div class="tm-ins-img"><img src="../assets/resInsight05.webp" alt="Real estate purchase contract with a fountain pen" class="tm-img-zoom" width="1774" height="887" loading="lazy"></div>
+          <div>
+            <div class="tm-ins-meta"><span>CONTRACTS</span><time datetime="2026-08-04">August 4, 2026</time></div>
+            <h3>Contract Clauses Every Buyer Should Review Before Signing</h3>
+          </div>
+        </a></li>
+      </ul>
     </div>
-
-    <a href="insights/index.html" class="tm-btn-dark" style="align-self:center; display:inline-flex; align-items:center; gap:14px; margin-top:16px; padding:20px 36px; border:1px solid #1A1A1A; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; transition:all 0.35s ease;">EXPLORE ALL INSIGHTS <span>→</span></a>
   </section>
 
   <!-- SECTION 7: FAQ -->
