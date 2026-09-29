@@ -92,16 +92,14 @@
 
   /* Aberturas de seção: rótulo, linha fina até a margem e título alinhado à esquerda */
   .tm-sec-head { display: flex; flex-direction: column; gap: 22px; width: 100%; }
-  .tm-sec-top { display: flex; align-items: center; gap: 20px; }
+  .tm-sec-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
   .tm-sec-label { font-family: 'Montserrat', sans-serif; font-size: 11.5px; letter-spacing: 0.28em; color: #7D6331; font-weight: 500; white-space: nowrap; }
-  .tm-sec-rule { flex: 1; min-width: 24px; height: 1px; background: #1A1A1A; opacity: 0.35; }
   .tm-sec-link { font-family: 'Montserrat', sans-serif; font-size: 11.5px; letter-spacing: 0.18em; color: #1A1A1A; white-space: nowrap; border-bottom: 1px solid #C5A059; padding-bottom: 3px; transition: color 0.3s ease; }
   .tm-sec-link:hover { color: #7D6331; }
   .tm-sec-head h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.12; color: #1A1A1A; margin: 0; max-width: 820px; text-wrap: balance; }
   .tm-sec-head h2 em { font-style: italic; color: #7D6331; }
   .tm-sec-lede { font-family: 'Newsreader', serif; font-weight: 300; font-size: 17.5px; line-height: 1.75; color: #4a4640; margin: 0; max-width: 560px; }
   .tm-sec-head.is-dark .tm-sec-label, .tm-sec-head.is-dark h2 em { color: #C5A059; }
-  .tm-sec-head.is-dark .tm-sec-rule { background: #C5A059; opacity: 0.45; }
   .tm-sec-head.is-dark h2 { color: #F9F8F6; }
   .tm-sec-head.is-dark .tm-sec-lede { color: #D1D5DB; }
   @media (max-width: 480px) {
@@ -252,9 +250,6 @@
   <!-- HERO -->
   <div class="tm-hero-row" style="flex:1; display:flex; flex-wrap:nowrap; position:relative;">
 
-    <!-- watermark monogram -->
-    <div style="position:absolute; left:clamp(-40px,-2vw,-10px); bottom:-60px; font-family:'Playfair Display',serif; font-size:clamp(160px,18vw,260px); color:#1A1A1A; opacity:0.045; line-height:1; letter-spacing:-0.02em; pointer-events:none; user-select:none; z-index:0;">TM</div>
-
     <!-- LEFT: copy -->
     <div style="flex:1 1 50%; min-width:260px; display:flex; flex-direction:column; justify-content:center; padding:48px clamp(24px,6vw,96px) 48px; gap:28px; position:relative; z-index:1;">
       <span style="font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.32em; color:#7D6331; font-weight:500;">ESTATE & REAL ESTATE LAW</span>
@@ -283,7 +278,7 @@
   <section id="solutions" class="reveal" style="background:#F5F4F0; padding:110px clamp(24px,6vw,96px) 100px; display:flex; flex-direction:column; gap:64px;">
 
     <div class="tm-sec-head">
-      <div class="tm-sec-top"><span class="tm-sec-label">SOLUTIONS</span><span class="tm-sec-rule" aria-hidden="true"></span></div>
+      <div class="tm-sec-top"><span class="tm-sec-label">SOLUTIONS</span></div>
       <h2>Legal intelligence to preserve and grow your wealth.</h2>
       <p class="tm-sec-lede">For domestic and international investors buying property in Fortaleza and along the Ceará coast.</p>
     </div>
@@ -373,7 +368,7 @@
   <section id="methodology" class="reveal" style="background:#0F1B29; padding:120px clamp(24px,6vw,96px) 130px; display:flex; flex-direction:column; align-items:flex-start; gap:64px;">
 
     <div class="tm-sec-head is-dark">
-      <div class="tm-sec-top"><span class="tm-sec-label">METHODOLOGY</span><span class="tm-sec-rule" aria-hidden="true"></span></div>
+      <div class="tm-sec-top"><span class="tm-sec-label">METHODOLOGY</span></div>
       <h2>Four stages, in the order risks <em>appear</em>.</h2>
       <p class="tm-sec-lede">Each stage is documented and communicated to the client, with no surprises along the way.</p>
     </div>
@@ -408,7 +403,7 @@
   <section class="reveal" style="background:#F9F8F6; padding:120px clamp(24px,6vw,96px) 110px; display:flex; flex-direction:column; gap:56px;">
 
     <div class="tm-sec-head">
-      <div class="tm-sec-top"><span class="tm-sec-label">SUCCESS STORIES</span><span class="tm-sec-rule" aria-hidden="true"></span></div>
+      <div class="tm-sec-top"><span class="tm-sec-label">SUCCESS STORIES</span></div>
       <h2>In the words of clients who bought with legal advice.</h2>
     </div>
 
@@ -439,7 +434,7 @@
   <section id="insights" class="reveal" style="background:#F2F0EC; padding:110px clamp(24px,6vw,96px) 100px; display:flex; flex-direction:column; gap:56px;">
 
     <div class="tm-sec-head">
-      <div class="tm-sec-top"><span class="tm-sec-label">INSIGHTS</span><span class="tm-sec-rule" aria-hidden="true"></span><a href="insights/index.html" class="tm-sec-link">ALL ARTICLES →</a></div>
+      <div class="tm-sec-top"><span class="tm-sec-label">INSIGHTS</span><a href="insights/index.html" class="tm-sec-link">ALL ARTICLES →</a></div>
       <h2>Market Intelligence for Wealth Decisions.</h2>
       <p class="tm-sec-lede">Legal analysis and updates for buyers, investors, and foreign nationals.</p>
     </div>
@@ -481,7 +476,7 @@
   <section id="faq" class="reveal" style="background:#F9F8F6; padding:110px clamp(24px,6vw,96px) 120px; display:flex; flex-wrap:wrap; gap:64px;">
 
     <div style="flex:1 1 38%; min-width:300px; display:flex; flex-direction:column; gap:22px;">
-      <div class="tm-sec-top"><span class="tm-sec-label">FREQUENTLY ASKED QUESTIONS</span><span class="tm-sec-rule" aria-hidden="true"></span></div>
+      <div class="tm-sec-top"><span class="tm-sec-label">FREQUENTLY ASKED QUESTIONS</span></div>
       <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(30px,3.4vw,42px); line-height:1.28; color:#1A1A1A; margin:0;">Answers for strategic decisions.</h2>
       <p style="font-family:'Newsreader',serif; font-weight:300; font-size:17.5px; line-height:1.75; color:#4a4640; margin:0; max-width:440px;">Here are the most common questions from domestic and international investors about legal security, wealth structuring, and the high-end real estate market in Ceará.</p>
     </div>
