@@ -108,9 +108,6 @@
     .tm-sobre-row > * { min-width: 100% !important; }
     .tm-sobre-img-main { min-height: 380px !important; }
 
-    .tm-metodologia-grid { grid-template-columns: 1fr !important; row-gap: 48px; }
-    .tm-metodologia-circles { display: none !important; }
-    .tm-etapa { padding: 0 !important; }
 
     .tm-insights-grid { grid-template-columns: 1fr !important; }
 
@@ -168,6 +165,21 @@
     .tm-solucao-img { aspect-ratio: 4/3; }
     .tm-solucao-card + .tm-solucao-card { padding-top: 0; margin-top: 56px; }
     .tm-solucao-card + .tm-solucao-card::before { display: none; }
+  }
+
+  /* Metodologia: linha do tempo */
+  .tm-timeline { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
+  .tm-timeline::before { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: #C5A059; opacity: 0.55; }
+  .tm-stop { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 36px 32px 0 0; }
+  .tm-stop::before { content: ''; position: absolute; top: 0; left: 0; width: 13px; height: 13px; border-radius: 50%; border: 1px solid #C5A059; background: #0F1B29; }
+  .tm-stop:last-child::before { background: #C5A059; }
+  .tm-stop-when { font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C5A059; font-weight: 500; }
+  .tm-stop h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 27px; line-height: 1.15; color: #F9F8F6; margin: 0; text-wrap: balance; }
+  .tm-stop p { font-family: 'Newsreader', serif; font-weight: 300; font-size: 15.5px; line-height: 1.75; color: #D1D5DB; margin: 0; }
+  @media (max-width: 860px) {
+    .tm-timeline { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
+    .tm-timeline::before { top: 0; bottom: 0; left: 6px; right: auto; width: 1px; height: auto; }
+    .tm-stop { padding: 0 0 0 36px; }
   }
 
   /* Scroll-reveal */
@@ -348,69 +360,38 @@
   </section>
 
   <!-- SECTION 4: METODOLOGIA DE ATUAÇÃO -->
-  <section id="metodologia" class="reveal" style="background:#0F1B29; padding:120px clamp(24px,6vw,96px) 130px; display:flex; flex-direction:column; align-items:center; gap:56px; text-align:center;">
+  <section id="metodologia" class="reveal" style="background:#0F1B29; padding:120px clamp(24px,6vw,96px) 130px; display:flex; flex-direction:column; align-items:flex-start; gap:64px;">
 
-    <div style="display:flex; flex-direction:column; align-items:center; gap:22px; max-width:820px;">
-      <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(36px,4.4vw,56px); line-height:1.2; color:#F9F8F6; margin:0;">Um processo, não uma promessa.</h2>
-      <div style="width:48px; height:1px; background:#C5A059;"></div>
-      <span style="font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.3em; color:#C5A059; font-weight:500;">GOVERNANÇA E RIGOR EM CADA ETAPA</span>
-      <p style="font-family:'Newsreader',serif; font-weight:300; font-size:17px; line-height:1.7; color:#D1D5DB; margin:4px 0 0; max-width:480px;">Quatro etapas, na ordem em que os riscos realmente surgem. Cada uma é documentada e comunicada ao cliente, sem surpresas no meio do processo.</p>
+    <div class="tm-sec-head is-dark">
+      <div class="tm-sec-top"><span class="tm-sec-label">METODOLOGIA</span><span class="tm-sec-rule" aria-hidden="true"></span></div>
+      <h2>Quatro etapas, na ordem em que os riscos <em>aparecem</em>.</h2>
+      <p class="tm-sec-lede">Cada etapa é documentada e comunicada ao cliente, sem surpresas no meio do processo.</p>
     </div>
 
-    <div class="tm-metodologia-grid" style="width:100%; max-width:1300px; display:grid; grid-template-columns:repeat(4, 1fr); gap:0; margin-top:24px;">
+    <ol class="tm-timeline reveal-stagger">
+      <li class="tm-stop">
+        <span class="tm-stop-when">Primeira conversa</span>
+        <h3>Diagnóstico inicial</h3>
+        <p>Levantamento da situação jurídica do imóvel e do perfil da operação: pessoa física ou jurídica, financiamento, forma de pagamento, urgência da negociação.</p>
+      </li>
+      <li class="tm-stop">
+        <span class="tm-stop-when">Antes do sinal</span>
+        <h3>Due diligence documental</h3>
+        <p>Análise da matrícula atualizada, certidões pessoais dos vendedores, certidões do imóvel e verificação de ônus, restrições e ações judiciais que possam recair sobre o bem.</p>
+      </li>
+      <li class="tm-stop">
+        <span class="tm-stop-when">Antes de assinar</span>
+        <h3>Revisão e negociação contratual</h3>
+        <p>Ajuste de cláusulas de contrato particular ou promessa de compra e venda, condições suspensivas, penalidades e prazos, antes de qualquer assinatura.</p>
+      </li>
+      <li class="tm-stop">
+        <span class="tm-stop-when">Escritura e cartório</span>
+        <h3>Acompanhamento até o registro</h3>
+        <p>Suporte na lavratura da escritura, no recolhimento do ITBI e no registro definitivo no cartório, até a conclusão formal e segura do processo.</p>
+      </li>
+    </ol>
 
-      <!-- connecting line + numbered circles -->
-      <div class="tm-metodologia-circles" style="grid-column:1 / -1; position:relative; display:grid; grid-template-columns:repeat(4, 1fr); align-items:center; height:64px;">
-        <div style="position:absolute; left:12.5%; right:12.5%; top:50%; height:1px; background:#C5A059; transform:translateY(-50%);"></div>
-        <div style="justify-self:center; z-index:1; width:64px; height:64px; border-radius:50%; border:1px solid #C5A059; background:#0F1B29; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:26px; color:#F9F8F6;">01</div>
-        <div style="justify-self:center; z-index:1; width:64px; height:64px; border-radius:50%; border:1px solid #C5A059; background:#0F1B29; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:26px; color:#F9F8F6;">02</div>
-        <div style="justify-self:center; z-index:1; width:64px; height:64px; border-radius:50%; border:1px solid #C5A059; background:#0F1B29; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:26px; color:#F9F8F6;">03</div>
-        <div style="justify-self:center; z-index:1; width:64px; height:64px; border-radius:50%; border:1px solid #C5A059; background:#0F1B29; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:26px; color:#F9F8F6;">04</div>
-      </div>
-
-      <!-- Etapa 01 -->
-      <div class="tm-etapa" style="display:flex; flex-direction:column; align-items:center; gap:16px; padding:0 28px;">
-        <div style="width:1px; height:28px; background:#C5A059;"></div>
-        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" style="margin-top:4px;"><circle cx="13" cy="13" r="9" stroke="#C5A059" stroke-width="1.4"></circle><path d="M19.5 19.5 L27 27" stroke="#C5A059" stroke-width="1.4" stroke-linecap="round"></path></svg>
-        <span style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.25em; color:#C5A059; font-weight:500; margin-top:6px;">ETAPA 01</span>
-        <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:27px; color:#F9F8F6; margin:0; min-height:66px; display:flex; align-items:center; justify-content:center; text-align:center; text-wrap:balance;">Diagnóstico inicial</h3>
-        <div style="width:28px; height:1px; background:#3a4552;"></div>
-        <p style="font-family:'Newsreader',serif; font-weight:300; font-size:15.5px; line-height:1.75; color:#D1D5DB; margin:0; max-width:280px; min-height:112px; text-wrap:balance;">Levantamento da situação jurídica do imóvel e do perfil da operação: pessoa física ou jurídica, financiamento, forma de pagamento, urgência da negociação.</p>
-      </div>
-
-      <!-- Etapa 02 -->
-      <div class="tm-etapa" style="display:flex; flex-direction:column; align-items:center; gap:16px; padding:0 28px;">
-        <div style="width:1px; height:28px; background:#C5A059;"></div>
-        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" style="margin-top:4px;"><path d="M15 5 L19 12 L15 25 L11 12 Z" stroke="#C5A059" stroke-width="1.3"></path><path d="M9 25 H21" stroke="#C5A059" stroke-width="1.4" stroke-linecap="round"></path><circle cx="15" cy="8" r="2" stroke="#C5A059" stroke-width="1.2"></circle></svg>
-        <span style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.25em; color:#C5A059; font-weight:500; margin-top:6px;">ETAPA 02</span>
-        <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:27px; color:#F9F8F6; margin:0; min-height:66px; display:flex; align-items:center; justify-content:center; text-align:center; text-wrap:balance;">Due diligence documental</h3>
-        <div style="width:28px; height:1px; background:#3a4552;"></div>
-        <p style="font-family:'Newsreader',serif; font-weight:300; font-size:15.5px; line-height:1.75; color:#D1D5DB; margin:0; max-width:280px; min-height:112px; text-wrap:balance;">Análise da matrícula atualizada, certidões pessoais dos vendedores, certidões do imóvel e verificação de ônus, restrições e ações judiciais que possam recair sobre o bem.</p>
-      </div>
-
-      <!-- Etapa 03 -->
-      <div class="tm-etapa" style="display:flex; flex-direction:column; align-items:center; gap:16px; padding:0 28px;">
-        <div style="width:1px; height:28px; background:#C5A059;"></div>
-        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" style="margin-top:4px;"><path d="M6 10 H24" stroke="#C5A059" stroke-width="1.4" stroke-linecap="round"></path><path d="M6 15 H24" stroke="#C5A059" stroke-width="1.4" stroke-linecap="round"></path><path d="M6 20 H16" stroke="#C5A059" stroke-width="1.4" stroke-linecap="round"></path><path d="M19 19 L24 24 M24 19 L19 24" stroke="#C5A059" stroke-width="1.3" stroke-linecap="round"></path></svg>
-        <span style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.25em; color:#C5A059; font-weight:500; margin-top:6px;">ETAPA 03</span>
-        <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:27px; color:#F9F8F6; margin:0; min-height:66px; display:flex; align-items:center; justify-content:center; text-align:center; text-wrap:balance;">Revisão e negociação contratual</h3>
-        <div style="width:28px; height:1px; background:#3a4552;"></div>
-        <p style="font-family:'Newsreader',serif; font-weight:300; font-size:15.5px; line-height:1.75; color:#D1D5DB; margin:0; max-width:280px; min-height:112px; text-wrap:balance;">Ajuste de cláusulas de contrato particular ou promessa de compra e venda, condições suspensivas, penalidades e prazos, antes de qualquer assinatura.</p>
-      </div>
-
-      <!-- Etapa 04 -->
-      <div class="tm-etapa" style="display:flex; flex-direction:column; align-items:center; gap:16px; padding:0 28px;">
-        <div style="width:1px; height:28px; background:#C5A059;"></div>
-        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" style="margin-top:4px;"><rect x="7" y="6" width="16" height="20" rx="1.5" stroke="#C5A059" stroke-width="1.3"></rect><path d="M11 14 L14 17 L20 10" stroke="#C5A059" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M11 21 H19" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round"></path></svg>
-        <span style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.25em; color:#C5A059; font-weight:500; margin-top:6px;">ETAPA 04</span>
-        <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:27px; color:#F9F8F6; margin:0; min-height:66px; display:flex; align-items:center; justify-content:center; text-align:center; text-wrap:balance;">Acompanhamento até o registro</h3>
-        <div style="width:28px; height:1px; background:#3a4552;"></div>
-        <p style="font-family:'Newsreader',serif; font-weight:300; font-size:15.5px; line-height:1.75; color:#D1D5DB; margin:0; max-width:280px; min-height:112px; text-wrap:balance;">Suporte na lavratura da escritura, no recolhimento do ITBI e no registro definitivo no cartório, até a conclusão formal e segura do processo.</p>
-      </div>
-
-    </div>
-
-    <a href="https://wa.me/5585998159552?text=Ol%C3%A1%2C%20gostaria%20de%20iniciar%20o%20diagn%C3%B3stico%20da%20minha%20compra." target="_blank" rel="noopener" class="tm-btn-light" style="display:inline-flex; align-items:center; gap:14px; margin-top:16px; padding:20px 32px; border:1px solid #F9F8F6; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.2em; color:#F9F8F6; text-decoration:none; transition:all 0.35s ease;">INICIAR O DIAGNÓSTICO DA MINHA COMPRA <span>→</span></a>
+    <a href="https://wa.me/5585998159552?text=Ol%C3%A1%2C%20gostaria%20de%20iniciar%20o%20diagn%C3%B3stico%20da%20minha%20compra." target="_blank" rel="noopener" class="tm-btn-light" style="display:inline-flex; align-items:center; gap:14px; padding:20px 32px; border:1px solid #F9F8F6; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.2em; color:#F9F8F6; text-decoration:none; transition:all 0.35s ease;">INICIAR O DIAGNÓSTICO DA MINHA COMPRA <span>→</span></a>
   </section>
 
   <!-- SECTION 5: DEPOIMENTOS EDITORIAL -->
