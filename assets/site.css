@@ -183,6 +183,16 @@ p.body-copy { font-family: var(--font-body); font-weight: 300; font-size: 17.5px
 .block-item p { font-family: var(--font-body); font-weight: 300; font-size: 16.5px; line-height: 1.75; color: var(--body-text); margin: 0; }
 .bg-navy .block-item p { color: var(--light-gray); }
 
+/* ---------- Checklist (Antes de assinar) ---------- */
+.check-list { list-style: none; margin: 34px 0 0; padding: 0; max-width: 720px; border-top: 1px solid var(--ink); }
+.check-list li {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 18px; padding: 18px 0;
+  border-bottom: 1px solid var(--border); font-family: var(--font-body); font-weight: 300;
+  font-size: 17.5px; line-height: 1.6; color: var(--body-text);
+}
+.check-list li::before { content: ''; width: 14px; height: 14px; border: 1px solid var(--gold-dark-text); margin-top: 6px; }
+.check-list strong { font-weight: 500; color: var(--ink); }
+
 /* related / card links */
 .card-link {
   display: flex; flex-direction: column; gap: 14px; padding: 28px; border: 1px solid var(--border);
