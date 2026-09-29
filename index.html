@@ -86,10 +86,8 @@
   .tm-solucao-card:hover .tm-img-zoom,
   .tm-insight-card:hover .tm-img-zoom { transform: scale(1.05) !important; }
   .tm-insight-card:hover h3 { color: #7D6331 !important; }
-  .tm-carousel-btn:hover { color: #7A6337 !important; }
   .tm-footer-link:hover { color: #F9F8F6 !important; }
   .tm-footer-bottom-link:hover { color: #D1D5DB !important; }
-  .tm-dot { cursor: pointer; transition: all 0.3s ease; }
 
   .tm-faq-item { border-bottom: 1px solid #E4E1D8; }
   .tm-faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 0; cursor: pointer; list-style: none; }
@@ -191,6 +189,26 @@
   .tm-check-list strong { font-weight: 500; color: #1A1A1A; }
   @media (max-width: 860px) {
     .tm-check-row { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  }
+
+  /* Depoimentos: todos visíveis, um em destaque */
+  .tm-quotes { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); border-top: 1px solid #1A1A1A; }
+  .tm-quote-main { margin: 0; padding: 48px 56px 0 0; display: flex; flex-direction: column; gap: 28px; }
+  .tm-quote-main p { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(22px, 2.2vw, 27px); line-height: 1.45; color: #1A1A1A; margin: 0; }
+  .tm-quote-side { border-left: 1px solid #E4E1D8; display: flex; flex-direction: column; }
+  .tm-quote-side blockquote { margin: 0; padding: 48px 0 36px 44px; display: flex; flex-direction: column; gap: 18px; }
+  .tm-quote-side blockquote + blockquote { border-top: 1px solid #E4E1D8; padding-top: 36px; }
+  .tm-quote-side p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 20px; line-height: 1.45; color: #1A1A1A; margin: 0; }
+  .tm-cite { font-style: normal; display: flex; flex-direction: column; gap: 4px; }
+  .tm-cite b { font-family: 'Montserrat', sans-serif; font-size: 11.5px; letter-spacing: 0.18em; color: #1A1A1A; font-weight: 500; }
+  .tm-cite span { font-family: 'Newsreader', serif; font-size: 14.5px; color: #6D675F; }
+  .tm-quotes-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .tm-quotes-note { font-family: 'Montserrat', sans-serif; font-size: 11.5px; letter-spacing: 0.1em; color: #6D675F; }
+  @media (max-width: 860px) {
+    .tm-quotes { grid-template-columns: minmax(0, 1fr); }
+    .tm-quote-main { padding: 36px 0; }
+    .tm-quote-side { border-left: 0; border-top: 1px solid #E4E1D8; }
+    .tm-quote-side blockquote, .tm-quote-side blockquote + blockquote { padding: 32px 0; }
   }
 
   /* Scroll-reveal */
@@ -427,45 +445,34 @@
   </section>
 
   <!-- SECTION 5: DEPOIMENTOS EDITORIAL -->
-  <section class="reveal" style="background:#F9F8F6; padding:130px clamp(24px,6vw,96px) 110px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center;">
+  <section class="reveal" style="background:#F9F8F6; padding:120px clamp(24px,6vw,96px) 110px; display:flex; flex-direction:column; gap:56px;">
 
-    <span style="font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.32em; color:#7D6331; font-weight:500;">CHANCELAS E CASOS DE SUCESSO</span>
+    <div class="tm-sec-head">
+      <div class="tm-sec-top"><span class="tm-sec-label">CASOS DE SUCESSO</span><span class="tm-sec-rule" aria-hidden="true"></span></div>
+      <h2>Na palavra de quem já comprou com assessoria.</h2>
+    </div>
 
-    <div style="font-family:'Cormorant Garamond',serif; font-size:96px; line-height:1; color:#C5A059; opacity:0.55; margin-top:24px;">"</div>
-
-    <div style="position:relative; width:100%; max-width:920px; display:flex; align-items:center; justify-content:center; gap:24px;">
-      <button onclick="tmTestimonialGo(-1)" aria-label="Depoimento anterior" class="tm-carousel-btn" style="background:none; border:none; cursor:pointer; font-size:22px; color:#1A1A1A; flex:none; padding:8px; transition:color 0.3s ease;">←</button>
-
-      <div style="flex:1; min-height:220px; position:relative;">
-        <blockquote id="tm-testimonial-0" style="display:flex; flex-direction:column; align-items:center; gap:34px; margin:0;">
-          <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-size:clamp(20px,2.2vw,26px); line-height:1.6; color:#1A1A1A; margin:0; max-width:760px;">"Excelência é o que melhor descreve o serviço da Dra. Talita. Mesmo fora do Brasil, a qualidade do atendimento foi cuidadosa, clara e profissional, com a paciência que o cliente precisa. Busquei por orientação jurídica assertiva e foi exatamente isso que recebi. A comunicação eficiente e confiante, dando a segurança que vemos na Dra. Talita sempre atualizada. Recomendo o serviço a quem procura apoio jurídico com comodidade, agilidade e, como já disse, de excelência."</p>
-          <div style="width:36px; height:1px; background:#C5A059;"></div>
-          <cite style="font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.18em; color:#1A1A1A; font-weight:500; font-style:normal;">RAQUEL TAVARES</cite>
+    <div class="tm-quotes">
+      <blockquote class="tm-quote-main">
+        <p>“Excelência é o que melhor descreve o serviço da Dra. Talita. Mesmo fora do Brasil, a qualidade do atendimento foi cuidadosa, clara e profissional, com a paciência que o cliente precisa. Busquei por orientação jurídica assertiva e foi exatamente isso que recebi. A comunicação eficiente e confiante, dando a segurança que vemos na Dra. Talita sempre atualizada. Recomendo o serviço a quem procura apoio jurídico com comodidade, agilidade e, como já disse, de excelência.”</p>
+        <cite class="tm-cite"><b>RAQUEL TAVARES</b><span>Atendida enquanto morava fora do Brasil</span></cite>
+      </blockquote>
+      <div class="tm-quote-side">
+        <blockquote>
+          <p>“Tive uma excelente experiência! O atendimento foi rápido, objetivo e de uma precisão ímpar. Realizei uma consultoria sobre um contrato de compra e venda de imóveis e fiquei extremamente satisfeito com a clareza e a robusta segurança jurídica que me foram transmitidas. Recomendo fortemente!”</p>
+          <cite class="tm-cite"><b>THALLIS CANTIZANI</b><span>Consultoria em contrato de compra e venda</span></cite>
         </blockquote>
-        <blockquote id="tm-testimonial-1" style="display:none; flex-direction:column; align-items:center; gap:34px; margin:0;">
-          <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-size:clamp(20px,2.2vw,26px); line-height:1.6; color:#1A1A1A; margin:0; max-width:760px;">"Tive uma excelente experiência! O atendimento foi rápido, objetivo e de uma precisão ímpar. Realizei uma consultoria sobre um contrato de compra e venda de imóveis e fiquei extremamente satisfeito com a clareza e a robusta segurança jurídica que me foram transmitidas. Recomendo fortemente!"</p>
-          <div style="width:36px; height:1px; background:#C5A059;"></div>
-          <cite style="font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.18em; color:#1A1A1A; font-weight:500; font-style:normal;">THALLIS CANTIZANI</cite>
-        </blockquote>
-        <blockquote id="tm-testimonial-2" style="display:none; flex-direction:column; align-items:center; gap:34px; margin:0;">
-          <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-size:clamp(20px,2.2vw,26px); line-height:1.6; color:#1A1A1A; margin:0; max-width:760px;">"Atendimento muito eficiente, esclareceu todas as dúvidas sobre a compra e venda de um apartamento, e resolveu toda situação burocrática com consulta sobre a situação do imóvel. Obrigado, recomendo."</p>
-          <div style="width:36px; height:1px; background:#C5A059;"></div>
-          <cite style="font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.18em; color:#1A1A1A; font-weight:500; font-style:normal;">ANTONY GRANGEIRO</cite>
+        <blockquote>
+          <p>“Atendimento muito eficiente, esclareceu todas as dúvidas sobre a compra e venda de um apartamento, e resolveu toda situação burocrática com consulta sobre a situação do imóvel. Obrigado, recomendo.”</p>
+          <cite class="tm-cite"><b>ANTONY GRANGEIRO</b><span>Compra de apartamento</span></cite>
         </blockquote>
       </div>
-
-      <button onclick="tmTestimonialGo(1)" aria-label="Próximo depoimento" class="tm-carousel-btn" style="background:none; border:none; cursor:pointer; font-size:22px; color:#1A1A1A; flex:none; padding:8px; transition:color 0.3s ease;">→</button>
     </div>
 
-    <div style="display:flex; gap:10px; margin-top:30px;">
-      <div id="tm-dot-0" class="tm-dot" onclick="tmTestimonialSet(0)" style="width:28px; height:2px; background:#C5A059;"></div>
-      <div id="tm-dot-1" class="tm-dot" onclick="tmTestimonialSet(1)" style="width:14px; height:2px; background:#DCD8CE;"></div>
-      <div id="tm-dot-2" class="tm-dot" onclick="tmTestimonialSet(2)" style="width:14px; height:2px; background:#DCD8CE;"></div>
+    <div class="tm-quotes-foot">
+      <span class="tm-quotes-note">Depoimentos de clientes reais, compartilhados com autorização.</span>
+      <a href="https://wa.me/5585998159552?text=Ol%C3%A1%2C%20vi%20os%20casos%20de%20sucesso%20e%20gostaria%20de%20falar%20com%20a%20advogada." target="_blank" rel="noopener" class="tm-btn-dark" style="display:inline-flex; align-items:center; gap:14px; padding:20px 32px; border:1px solid #1A1A1A; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; transition:all 0.35s ease;">FALAR COM A ADVOGADA NO WHATSAPP <span>→</span></a>
     </div>
-
-    <span style="font-family:'Montserrat',sans-serif; font-size:11.5px; letter-spacing:0.1em; color:#6D675F; margin-top:22px;">Depoimentos de clientes reais, compartilhados com autorização.</span>
-
-    <a href="https://wa.me/5585998159552?text=Ol%C3%A1%2C%20vi%20os%20casos%20de%20sucesso%20e%20gostaria%20de%20falar%20com%20a%20advogada." target="_blank" rel="noopener" class="tm-btn-dark" style="display:inline-flex; align-items:center; gap:14px; margin-top:34px; padding:20px 32px; border:1px solid #1A1A1A; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; transition:all 0.35s ease;">FALAR COM A ADVOGADA NO WHATSAPP <span>→</span></a>
   </section>
 
   <!-- SECTION 6: INSIGHTS DE MERCADO & BLOG -->
@@ -610,25 +617,6 @@
 </div>
 
 <script>
-  var tmTestimonialIdx = 0;
-  var tmTestimonialCount = 3;
-  function tmTestimonialRender() {
-    for (var i = 0; i < tmTestimonialCount; i++) {
-      document.getElementById('tm-testimonial-' + i).style.display = i === tmTestimonialIdx ? 'flex' : 'none';
-      var dot = document.getElementById('tm-dot-' + i);
-      dot.style.width = i === tmTestimonialIdx ? '28px' : '14px';
-      dot.style.background = i === tmTestimonialIdx ? '#C5A059' : '#DCD8CE';
-    }
-  }
-  function tmTestimonialGo(delta) {
-    tmTestimonialIdx = (tmTestimonialIdx + delta + tmTestimonialCount) % tmTestimonialCount;
-    tmTestimonialRender();
-  }
-  function tmTestimonialSet(i) {
-    tmTestimonialIdx = i;
-    tmTestimonialRender();
-  }
-
   (function () {
     var toggle = document.querySelector('.tm-menu-toggle');
     var nav = document.querySelector('.tm-site-nav');
