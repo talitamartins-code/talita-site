@@ -1,13 +1,13 @@
 {
   "permissions": {
     "allow": [
-      "Read(//c/Users/55859/.claude/**)",
-      "Bash(echo $HOME; ls -la \"$HOME/.claude\" 2>/dev/null)",
-      "Bash(gh api *)",
-      "WebFetch(domain:api.github.com)",
-      "Bash(mkdir -p ~/.claude/skills/frontend-design)",
-      "Bash(curl -sL https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md -o ~/.claude/skills/frontend-design/SKILL.md)",
-      "Bash(curl -sL https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/LICENSE.txt -o ~/.claude/skills/frontend-design/LICENSE.txt)"
+      "Bash(awk '{print length, NR}' \"C:/Users/55859/Documents/talita/site novo/site claude/Talita Martins - Advocacia Imobiliária.html\")",
+      "Bash(awk '{print NR\": \"length}' \"C:/Users/55859/Documents/talita/site novo/site claude/Talita Martins - Advocacia Imobiliária.html\")",
+      "Bash(awk -F': ' '$2>500')",
+      "Bash(awk 'NR==370,NR==374' \"C:/Users/55859/Documents/talita/site novo/site claude/Talita Martins - Advocacia Imobiliária.html\")",
+      "Bash(awk 'NR==376,NR==386' \"C:/Users/55859/Documents/talita/site novo/site claude/Talita Martins - Advocacia Imobiliária.html\")",
+      "Bash(awk 'NR==387' \"C:/Users/55859/Documents/talita/site novo/site claude/Talita Martins - Advocacia Imobiliária.html\")",
+      "Bash(python \"/c/Users/55859/AppData/Local/Temp/claude/C--Users-55859-Documents-talita-site-novo-site-claude/63d9abf9-badd-4ae1-a352-000c50f49e47/scratchpad/extract_template.py\")"
     ]
   }
 }
