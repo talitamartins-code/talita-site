@@ -58,7 +58,6 @@
 <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<noscript><style>.reveal, .reveal-stagger > * { opacity: 1 !important; transform: none !important; }</style></noscript>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #F9F8F6; font-family: 'Newsreader', 'Newsreader Fallback', serif; overflow-x: hidden; }
@@ -247,26 +246,12 @@
     .tm-sobre-frame { width: min(100%, 460px); }
   }
 
-  /* Scroll-reveal */
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
-  }
-  .reveal.is-visible { opacity: 1; transform: translateY(0); }
-  .reveal-stagger > * {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
-  }
-  .reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0ms; }
-  .reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 90ms; }
-  .reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 180ms; }
-  .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 270ms; }
-  .reveal-stagger.is-visible > * { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal, .reveal-stagger > * { transition: none !important; opacity: 1 !important; transform: none !important; }
-  }
+  /* Título do Sobre digitado letra por letra (as letras ficam invisíveis, não somem, para o bloco não mudar de tamanho) */
+  .tm-typewriter.is-ready .tm-tw-char { visibility: hidden; }
+  .tm-typewriter .tm-tw-char.is-on { visibility: visible; }
+  .tm-tw-char.is-caret { position: relative; }
+  .tm-tw-char.is-caret::after { content: ''; position: absolute; right: -5px; top: 0.14em; bottom: 0.06em; width: 1.5px; background: #7D6331; animation: tm-caret 1.05s steps(1) infinite; }
+  @keyframes tm-caret { 50% { opacity: 0; } }
 </style>
 </head>
 <body>
@@ -336,7 +321,7 @@
   </div>
 
   <!-- SECTION 2: SOLUÇÕES ESTRATÉGICAS -->
-  <section id="solucoes" class="reveal" style="background:#F5F4F0; padding:110px clamp(24px,6vw,96px) 100px; display:flex; flex-direction:column; gap:64px;">
+  <section id="solucoes" style="background:#F5F4F0; padding:110px clamp(24px,6vw,96px) 100px; display:flex; flex-direction:column; gap:64px;">
 
     <div class="tm-sec-head">
       <div class="tm-sec-top"><span class="tm-sec-label">SOLUÇÕES</span></div>
@@ -344,7 +329,7 @@
       <p class="tm-sec-lede">Para investidores nacionais e internacionais que compram imóveis em Fortaleza e no litoral cearense.</p>
     </div>
 
-    <div class="tm-solucoes-row reveal-stagger">
+    <div class="tm-solucoes-row">
       <a href="assessoria-compra-imoveis.html" class="tm-solucao-card">
         <div class="tm-solucao-img"><img src="assets/resServico01.webp" alt="Fachada arquitetônica de luxo para assessoria de compra" class="tm-img-zoom" srcset="assets/resServico01-480.webp 480w, assets/resServico01-800.webp 800w, assets/resServico01.webp 1024w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 25vw" width="1024" height="1024" loading="lazy" decoding="async"></div>
         <h3>Assessoria jurídica para compra de imóveis</h3>
@@ -381,7 +366,7 @@
   </section>
 
   <!-- SECTION 3: SOBRE / PERFIL ESTRATÉGICO -->
-  <section id="sobre" class="reveal" style="background:#ECE9E4; padding:110px clamp(24px,6vw,96px) 100px; display:flex; flex-direction:column; gap:90px;">
+  <section id="sobre" style="background:#ECE9E4; padding:110px clamp(24px,6vw,96px) 100px; display:flex; flex-direction:column; gap:90px;">
 
     <div class="tm-sobre-row" style="display:flex; flex-wrap:nowrap; gap:64px;">
 
@@ -389,7 +374,7 @@
       <div style="flex:1 1 40%; min-width:320px; display:flex; flex-direction:column; gap:26px; justify-content:center;">
         <span style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; letter-spacing:0.32em; color:#7D6331; font-weight:500;">SOBRE A ADVOGADA</span>
 
-        <h2 style="font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif; font-weight:500; font-size:clamp(32px,3.4vw,44px); line-height:1.28; color:#1A1A1A; margin:0;">Atuar antes do problema, não depois dele.</h2>
+        <h2 class="tm-typewriter" style="font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif; font-weight:500; font-size:clamp(32px,3.4vw,44px); line-height:1.28; color:#1A1A1A; margin:0;">Prazer, <em style="font-style:italic; color:#7D6331;">Talita Martins</em>.</h2>
 
         <p style="font-family:'Newsreader','Newsreader Fallback',serif; font-weight:500; font-size:20px; line-height:1.7; color:#1A1A1A; margin:0;">Uma prática construída em torno da prevenção patrimonial.</p>
 
@@ -416,7 +401,7 @@
   </section>
 
   <!-- SECTION 4: METODOLOGIA DE ATUAÇÃO -->
-  <section id="metodologia" class="reveal" style="background:#0F1B29; padding:120px clamp(24px,6vw,96px) 130px; display:flex; flex-direction:column; align-items:flex-start; gap:64px;">
+  <section id="metodologia" style="background:#0F1B29; padding:120px clamp(24px,6vw,96px) 130px; display:flex; flex-direction:column; align-items:flex-start; gap:64px;">
 
     <div class="tm-sec-head is-dark">
       <div class="tm-sec-top"><span class="tm-sec-label">METODOLOGIA</span></div>
@@ -424,7 +409,7 @@
       <p class="tm-sec-lede">Cada etapa é documentada e comunicada ao cliente, sem surpresas no meio do processo.</p>
     </div>
 
-    <ol class="tm-timeline reveal-stagger">
+    <ol class="tm-timeline">
       <li class="tm-stop">
         <span class="tm-stop-when">Primeira conversa</span>
         <h3>Diagnóstico inicial</h3>
@@ -451,7 +436,7 @@
   </section>
 
   <!-- SECTION 5: DEPOIMENTOS EDITORIAL -->
-  <section class="reveal" style="background:#F9F8F6; padding:120px clamp(24px,6vw,96px) 110px; display:flex; flex-direction:column; gap:56px;">
+  <section style="background:#F9F8F6; padding:120px clamp(24px,6vw,96px) 110px; display:flex; flex-direction:column; gap:56px;">
 
     <div class="tm-sec-head">
       <div class="tm-sec-top"><span class="tm-sec-label">CASOS DE SUCESSO</span></div>
@@ -482,7 +467,7 @@
   </section>
 
   <!-- SECTION 6: INSIGHTS DE MERCADO & BLOG -->
-  <section id="insights" class="reveal" style="background:#F2F0EC; padding:110px clamp(24px,6vw,96px) 100px; display:flex; flex-direction:column; gap:56px;">
+  <section id="insights" style="background:#F2F0EC; padding:110px clamp(24px,6vw,96px) 100px; display:flex; flex-direction:column; gap:56px;">
 
     <div class="tm-sec-head">
       <div class="tm-sec-top"><span class="tm-sec-label">INSIGHTS</span><a href="insights/index.html" class="tm-sec-link">TODOS OS ARTIGOS →</a></div>
@@ -527,7 +512,7 @@
   </section>
 
   <!-- SECTION 7: FAQ -->
-  <section id="faq" class="reveal" style="background:#F9F8F6; padding:110px clamp(24px,6vw,96px) 120px; display:flex; flex-wrap:wrap; gap:64px;">
+  <section id="faq" style="background:#F9F8F6; padding:110px clamp(24px,6vw,96px) 120px; display:flex; flex-wrap:wrap; gap:64px;">
 
     <div style="flex:1 1 38%; min-width:300px; display:flex; flex-direction:column; gap:22px;">
       <div class="tm-sec-top"><span class="tm-sec-label">PERGUNTAS FREQUENTES</span></div>
@@ -556,7 +541,7 @@
   </section>
 
   <!-- SECTION 8: CONTATO -->
-  <section id="contato" class="reveal" style="background:#0F1B29; padding:120px clamp(24px,6vw,96px); display:flex; flex-direction:column; align-items:center; gap:22px; text-align:center;">
+  <section id="contato" style="background:#0F1B29; padding:120px clamp(24px,6vw,96px); display:flex; flex-direction:column; align-items:center; gap:22px; text-align:center;">
     <span style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; letter-spacing:0.32em; color:#C5A059; font-weight:500;">CONTATO</span>
     <h2 style="font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif; font-weight:500; font-size:clamp(30px,3.4vw,44px); line-height:1.28; color:#F9F8F6; margin:0; max-width:680px;">Pronta para tratar sua compra como a decisão patrimonial que ela é.</h2>
     <p style="font-family:'Newsreader','Newsreader Fallback',serif; font-weight:400; font-size:19px; line-height:1.75; color:#D1D5DB; margin:10px 0 0; max-width:520px;">Fale diretamente com a advogada pelo WhatsApp para agendar uma conversa estratégica sobre o seu imóvel.</p>
@@ -621,6 +606,50 @@
 </div>
 
 <script>
+  // Título do Sobre digitado letra por letra quando a seção aparece na tela.
+  // O texto completo já está no HTML (lido pelo Google e por leitores de tela, e visível sem
+  // JavaScript); o script só esconde as letras e as revela em sequência, sem mudar o layout.
+  (function () {
+    var el = document.querySelector('.tm-typewriter');
+    if (!el || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    var chars = [];
+    (function wrap(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split('').forEach(function (c) {
+            var span = document.createElement('span');
+            span.className = 'tm-tw-char';
+            span.setAttribute('aria-hidden', 'true');
+            span.textContent = c;
+            frag.appendChild(span);
+            chars.push(span);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1) {
+          wrap(child);
+        }
+      });
+    })(el);
+    el.classList.add('is-ready');
+
+    var observer = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      observer.disconnect();
+      var i = 0;
+      (function step() {
+        if (i > 0) chars[i - 1].classList.remove('is-caret');
+        chars[i].classList.add('is-on', 'is-caret');
+        i++;
+        if (i < chars.length) setTimeout(step, 75);
+      })();
+    }, { threshold: 0.6 });
+    observer.observe(el);
+  })();
+
   (function () {
     var toggle = document.querySelector('.tm-menu-toggle');
     var nav = document.querySelector('.tm-site-nav');
