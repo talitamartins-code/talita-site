@@ -100,7 +100,6 @@
   @media (max-width: 860px) {
     .tm-hero-row { flex-wrap: wrap !important; }
     .tm-hero-row > * { min-width: 100% !important; }
-    .tm-hero-image { min-height: 380px !important; }
 
     .tm-sobre-row { flex-wrap: wrap !important; }
     .tm-sobre-row > * { min-width: 100% !important; }
@@ -221,9 +220,7 @@
   }
 
   /* Cartão sobreposto à foto (Sobre e artigo em destaque de Insights) */
-  .tm-sobre-media { flex: 1 1 55%; min-width: 340px; position: relative; padding: 0 0 64px 40px; display: flex; }
-  .tm-sobre-media .tm-sobre-img-main { flex: 1; width: 100%; overflow: hidden; }
-  .tm-photo-card { position: absolute; left: 0; bottom: 0; width: min(58%, 360px); margin: 0; background: #F9F8F6; padding: 30px 32px; display: flex; flex-direction: column; gap: 18px; }
+  .tm-photo-card { position: absolute; left: -48px; bottom: -48px; width: min(82%, 330px); margin: 0; background: #F9F8F6; padding: 30px 32px; display: flex; flex-direction: column; gap: 18px; }
   .tm-photo-card blockquote { margin: 0; }
   .tm-photo-card blockquote p { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-weight: 500; font-size: 22px; line-height: 1.35; color: #1A1A1A; margin: 0; }
   .tm-photo-card figcaption { display: flex; flex-direction: column; gap: 4px; }
@@ -232,10 +229,22 @@
   .tm-ins-card { position: relative; margin: -110px 12% 0 0; background: #F9F8F6; padding: 30px 34px 32px; display: flex; flex-direction: column; gap: 14px; }
   .tm-ins-more { align-self: flex-start; margin-top: 6px; font-family: 'Montserrat', 'Montserrat Fallback', sans-serif; font-size: 11.5px; letter-spacing: 0.15em; color: #1A1A1A; border-bottom: 1px solid #C5A059; padding-bottom: 4px; }
   @media (max-width: 860px) {
-    .tm-sobre-media { flex-direction: column; padding: 0; min-width: 100%; }
-    .tm-sobre-media .tm-sobre-img-main { min-height: 380px; }
-    .tm-photo-card { position: relative; width: auto; margin: -56px 24px 0 24px; padding: 24px 24px 26px; }
+    .tm-sobre-media { min-width: 100%; }
+    .tm-photo-card { position: relative; left: auto; bottom: auto; width: auto; margin: -56px 24px 0 24px; padding: 24px 24px 26px; }
     .tm-ins-card { margin: -48px 16px 0 0; padding: 24px 22px 26px; }
+  }
+
+  /* Corte editorial das fotos: retrato em 4:5, com respiro em volta, em vez de ocupar a coluna inteira */
+  .tm-hero-image { flex: 1 1 50%; min-width: 260px; display: flex; align-items: center; justify-content: center; padding: 56px clamp(24px, 6vw, 96px) 56px 24px; }
+  .tm-hero-frame { width: min(100%, 460px); aspect-ratio: 4/5; overflow: hidden; }
+  .tm-hero-frame img, .tm-sobre-img-main img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
+  .tm-sobre-media { flex: 1 1 55%; min-width: 340px; display: flex; align-items: center; justify-content: center; padding: 0 0 48px 48px; }
+  .tm-sobre-frame { position: relative; width: min(100%, 420px); }
+  .tm-sobre-img-main { aspect-ratio: 4/5; overflow: hidden; }
+  @media (max-width: 860px) {
+    .tm-hero-image { padding: 8px 24px 56px; }
+    .tm-sobre-media { padding: 0; }
+    .tm-sobre-frame { width: min(100%, 460px); }
   }
 
   /* Scroll-reveal */
@@ -318,8 +327,10 @@
     </div>
 
     <!-- RIGHT: image -->
-    <div class="tm-hero-image" style="flex:1 1 50%; min-width:260px; min-height:640px; position:relative; z-index:1;">
-      <img src="assets/resHeroEditorial.webp" alt="Advogada Talita Martins em seu escritório com vista panorâmica" style="width:100%; height:100%; object-fit:cover; display:block;" srcset="assets/resHeroEditorial-480.webp 480w, assets/resHeroEditorial-800.webp 800w, assets/resHeroEditorial.webp 1300w" sizes="(max-width: 860px) 100vw, 50vw" width="1300" height="1951" fetchpriority="high">
+    <div class="tm-hero-image">
+      <div class="tm-hero-frame">
+        <img src="assets/resHeroEditorial.webp" alt="Advogada Talita Martins em seu escritório com vista panorâmica" srcset="assets/resHeroEditorial-480.webp 480w, assets/resHeroEditorial-800.webp 800w, assets/resHeroEditorial.webp 1300w" sizes="(max-width: 860px) 90vw, 460px" width="1300" height="1951" fetchpriority="high">
+      </div>
     </div>
 
   </div>
@@ -401,13 +412,15 @@
 
       <!-- Column 2: retrato com cartão sobreposto -->
       <div class="tm-sobre-media">
-        <div class="tm-sobre-img-main">
-          <img src="assets/resSobrePrincipal.webp" alt="Retrato da advogada Talita Martins" style="width:100%; height:100%; object-fit:cover; display:block;" srcset="assets/resSobrePrincipal-480.webp 480w, assets/resSobrePrincipal-800.webp 800w, assets/resSobrePrincipal.webp 1300w" sizes="(max-width: 860px) 100vw, 45vw" width="1300" height="1950" loading="lazy" decoding="async">
+        <div class="tm-sobre-frame">
+          <div class="tm-sobre-img-main">
+            <img src="assets/resSobrePrincipal.webp" alt="Retrato da advogada Talita Martins" srcset="assets/resSobrePrincipal-480.webp 480w, assets/resSobrePrincipal-800.webp 800w, assets/resSobrePrincipal.webp 1300w" sizes="(max-width: 860px) 90vw, 420px" width="1300" height="1950" loading="lazy" decoding="async">
+          </div>
+          <figure class="tm-photo-card">
+            <blockquote><p>“Grande parte dos problemas jurídicos em uma compra de imóvel poderia ter sido evitada.”</p></blockquote>
+            <figcaption><b>TALITA MARTINS</b><span>Advogada · OAB/CE 49.364</span></figcaption>
+          </figure>
         </div>
-        <figure class="tm-photo-card">
-          <blockquote><p>“Grande parte dos problemas jurídicos em uma compra de imóvel poderia ter sido evitada.”</p></blockquote>
-          <figcaption><b>TALITA MARTINS</b><span>Advogada · OAB/CE 49.364</span></figcaption>
-        </figure>
       </div>
     </div>
   </section>
