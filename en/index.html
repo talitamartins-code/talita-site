@@ -148,14 +148,13 @@
   }
 
 
-  /* Depoimentos: todos visíveis, um em destaque */
-  .tm-quotes { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); border-top: 1px solid #1A1A1A; }
-  .tm-quote-main { margin: 0; padding: 48px 56px 0 0; display: flex; flex-direction: column; gap: 28px; }
-  .tm-quote-main p { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 500; font-size: clamp(22px, 2.2vw, 27px); line-height: 1.45; color: #1A1A1A; margin: 0; }
-  .tm-quote-side { border-left: 1px solid #E4E1D8; display: flex; flex-direction: column; }
-  .tm-quote-side blockquote { margin: 0; padding: 48px 0 36px 44px; display: flex; flex-direction: column; gap: 18px; }
-  .tm-quote-side blockquote + blockquote { border-top: 1px solid #E4E1D8; padding-top: 36px; }
-  .tm-quote-side p { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-weight: 500; font-size: 20px; line-height: 1.45; color: #1A1A1A; margin: 0; }
+  /* Depoimentos: três trechos lado a lado, com o mesmo peso */
+  .tm-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #1A1A1A; }
+  .tm-quote { margin: 0; padding: 36px 36px 4px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+  .tm-quote + .tm-quote { border-left: 1px solid #E4E1D8; }
+  .tm-quote:first-child { padding-left: 0; }
+  .tm-quote:last-child { padding-right: 0; }
+  .tm-quote p { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-weight: 500; font-size: 23px; line-height: 1.4; color: #1A1A1A; margin: 0; }
   .tm-cite { font-style: normal; display: flex; flex-direction: column; gap: 4px; }
   .tm-cite b { font-family: 'Montserrat', 'Montserrat Fallback', sans-serif; font-size: 11.5px; letter-spacing: 0.18em; color: #1A1A1A; font-weight: 500; }
   .tm-cite span { font-family: 'Newsreader', 'Newsreader Fallback', serif; font-size: 15.5px; color: #6D675F; }
@@ -163,9 +162,8 @@
   .tm-quotes-note { font-family: 'Montserrat', 'Montserrat Fallback', sans-serif; font-size: 11.5px; letter-spacing: 0.1em; color: #6D675F; }
   @media (max-width: 860px) {
     .tm-quotes { grid-template-columns: minmax(0, 1fr); }
-    .tm-quote-main { padding: 36px 0; }
-    .tm-quote-side { border-left: 0; border-top: 1px solid #E4E1D8; }
-    .tm-quote-side blockquote, .tm-quote-side blockquote + blockquote { padding: 32px 0; }
+    .tm-quote, .tm-quote:first-child, .tm-quote:last-child { padding: 28px 0; }
+    .tm-quote + .tm-quote { border-left: 0; border-top: 1px solid #E4E1D8; }
   }
 
   /* Insights: um artigo em destaque e uma lista com datas */
@@ -415,7 +413,7 @@
   </section>
 
   <!-- SECTION 5: TESTIMONIALS -->
-  <section style="background:#F9F8F6; padding:120px clamp(24px,6vw,96px) 110px; display:flex; flex-direction:column; gap:56px;">
+  <section style="background:#F9F8F6; padding:96px clamp(24px,6vw,96px) 90px; display:flex; flex-direction:column; gap:44px;">
 
     <div class="tm-sec-head">
       <div class="tm-sec-top"><span class="tm-sec-label">SUCCESS STORIES</span></div>
@@ -423,20 +421,18 @@
     </div>
 
     <div class="tm-quotes">
-      <blockquote class="tm-quote-main">
-        <p>“Excellence is the word that best describes Dr. Talita&#x27;s service. Even from outside Brazil, the quality of the support was careful, clear, and professional, with the patience a client needs. I was looking for assertive legal guidance, and that is exactly what I received. Efficient, confident communication gave me the reassurance that comes from working with someone who stays truly up to date. I recommend her services to anyone looking for legal support that combines convenience, speed, and, as I said, excellence.”</p>
-        <cite class="tm-cite"><b>RAQUEL TAVARES</b><span>Advised while living outside Brazil</span></cite>
+      <blockquote class="tm-quote">
+        <p>“Even from outside Brazil, the quality of the support was careful, clear, and professional.”</p>
+        <cite class="tm-cite"><b>RAQUEL TAVARES</b><span>Advised from outside Brazil</span></cite>
       </blockquote>
-      <div class="tm-quote-side">
-        <blockquote>
-          <p>“I had an excellent experience. The service was fast, objective, and remarkably precise. I sought advisory on a real estate purchase-and-sale agreement and was extremely satisfied with the clarity and the solid legal security I was given. I highly recommend it.”</p>
-          <cite class="tm-cite"><b>THALLIS CANTIZANI</b><span>Advisory on a purchase agreement</span></cite>
-        </blockquote>
-        <blockquote>
-          <p>“Very efficient service. She clarified every question about purchasing and selling an apartment and resolved all the bureaucratic details by checking the property&#x27;s legal status. Thank you, I recommend her.”</p>
-          <cite class="tm-cite"><b>ANTONY GRANGEIRO</b><span>Apartment purchase</span></cite>
-        </blockquote>
-      </div>
+      <blockquote class="tm-quote">
+        <p>“The service was fast, objective, and remarkably precise.”</p>
+        <cite class="tm-cite"><b>THALLIS CANTIZANI</b><span>Purchase agreement advisory</span></cite>
+      </blockquote>
+      <blockquote class="tm-quote">
+        <p>“Very efficient service. She clarified every question about purchasing and selling an apartment.”</p>
+        <cite class="tm-cite"><b>ANTONY GRANGEIRO</b><span>Apartment purchase</span></cite>
+      </blockquote>
     </div>
 
     <div class="tm-quotes-foot">
