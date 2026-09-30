@@ -26,13 +26,15 @@
 <meta name="twitter:title" content="Talita Martins Advocacia | Real Estate &amp; Estate Planning Law in Ceará, Brazil">
 <meta name="twitter:description" content="Specialized legal advisory for real estate purchases in Ceará, Brazil, acting before you sign so every clause, certificate, and registration supports the decision you're making.">
 <meta name="twitter:image" content="https://talitamartins.com/assets/resHeroEditorial.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@400;500;600&family=Newsreader:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <noscript><style>.reveal, .reveal-stagger > * { opacity: 1 !important; transform: none !important; }</style></noscript>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; background: #F9F8F6; font-family: 'Newsreader', serif; overflow-x: hidden; }
+  body { margin: 0; background: #F9F8F6; font-family: 'Newsreader', 'Newsreader Fallback', serif; overflow-x: hidden; }
   a { text-decoration: none; }
   img { max-width: 100%; }
 
@@ -63,9 +65,9 @@
   .tm-faq-item { border-bottom: 1px solid #E4E1D8; }
   .tm-faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 0; cursor: pointer; list-style: none; }
   .tm-faq-item summary::-webkit-details-marker { display: none; }
-  .tm-faq-icon { flex: none; font-family: 'Newsreader', serif; font-size: 20px; font-weight: 300; color: #7A6337; transition: transform 0.35s ease; display: inline-block; }
+  .tm-faq-icon { flex: none; font-family: 'Newsreader', 'Newsreader Fallback', serif; font-size: 20px; font-weight: 300; color: #7A6337; transition: transform 0.35s ease; display: inline-block; }
   .tm-faq-item[open] .tm-faq-icon { transform: rotate(45deg); }
-  .tm-faq-answer { font-family: 'Newsreader', serif; font-weight: 300; font-size: 16.5px; line-height: 1.75; color: #4a4640; margin: 0 0 28px; max-width: 560px; }
+  .tm-faq-answer { font-family: 'Newsreader', 'Newsreader Fallback', serif; font-weight: 300; font-size: 16.5px; line-height: 1.75; color: #4a4640; margin: 0 0 28px; max-width: 560px; }
 
   /* Mobile layout fixes: override inline styles, so !important is required. */
   @media (max-width: 860px) {
@@ -93,12 +95,12 @@
   /* Aberturas de seção: rótulo, linha fina até a margem e título alinhado à esquerda */
   .tm-sec-head { display: flex; flex-direction: column; gap: 22px; width: 100%; }
   .tm-sec-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  .tm-sec-label { font-family: 'Montserrat', sans-serif; font-size: 11.5px; letter-spacing: 0.28em; color: #7D6331; font-weight: 500; white-space: nowrap; }
-  .tm-sec-link { font-family: 'Montserrat', sans-serif; font-size: 11.5px; letter-spacing: 0.18em; color: #1A1A1A; white-space: nowrap; border-bottom: 1px solid #C5A059; padding-bottom: 3px; transition: color 0.3s ease; }
+  .tm-sec-label { font-family: 'Montserrat', 'Montserrat Fallback', sans-serif; font-size: 11.5px; letter-spacing: 0.28em; color: #7D6331; font-weight: 500; white-space: nowrap; }
+  .tm-sec-link { font-family: 'Montserrat', 'Montserrat Fallback', sans-serif; font-size: 11.5px; letter-spacing: 0.18em; color: #1A1A1A; white-space: nowrap; border-bottom: 1px solid #C5A059; padding-bottom: 3px; transition: color 0.3s ease; }
   .tm-sec-link:hover { color: #7D6331; }
-  .tm-sec-head h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.12; color: #1A1A1A; margin: 0; max-width: 820px; text-wrap: balance; }
+  .tm-sec-head h2 { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 500; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.12; color: #1A1A1A; margin: 0; max-width: 820px; text-wrap: balance; }
   .tm-sec-head h2 em { font-style: italic; color: #7D6331; }
-  .tm-sec-lede { font-family: 'Newsreader', serif; font-weight: 300; font-size: 17.5px; line-height: 1.75; color: #4a4640; margin: 0; max-width: 560px; }
+  .tm-sec-lede { font-family: 'Newsreader', 'Newsreader Fallback', serif; font-weight: 300; font-size: 17.5px; line-height: 1.75; color: #4a4640; margin: 0; max-width: 560px; }
   .tm-sec-head.is-dark .tm-sec-label, .tm-sec-head.is-dark h2 em { color: #C5A059; }
   .tm-sec-head.is-dark h2 { color: #F9F8F6; }
   .tm-sec-head.is-dark .tm-sec-lede { color: #D1D5DB; }
@@ -113,13 +115,13 @@
   .tm-solucao-card + .tm-solucao-card::before { content: ''; position: absolute; left: -28px; top: 0; bottom: 0; width: 1px; background: #E4E1D8; }
   .tm-solucao-img { width: 100%; aspect-ratio: 3/4; overflow: hidden; }
   .tm-solucao-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .tm-solucao-card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 25px; line-height: 1.15; color: #1A1A1A; margin: 4px 0 0; text-wrap: balance; transition: color 0.3s ease; }
+  .tm-solucao-card h3 { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 500; font-size: 25px; line-height: 1.15; color: #1A1A1A; margin: 4px 0 0; text-wrap: balance; transition: color 0.3s ease; }
   .tm-solucao-card:hover h3 { color: #7D6331; }
-  .tm-solucao-card p { font-family: 'Newsreader', serif; font-weight: 300; font-size: 16px; line-height: 1.7; color: #4a4640; margin: 0; }
+  .tm-solucao-card p { font-family: 'Newsreader', 'Newsreader Fallback', serif; font-weight: 300; font-size: 16px; line-height: 1.7; color: #4a4640; margin: 0; }
   .tm-ficha { margin: 0; align-self: start; border-top: 1px solid #1A1A1A; }
   .tm-ficha div { display: flex; flex-direction: column; gap: 3px; padding: 11px 0; border-bottom: 1px solid #E4E1D8; }
-  .tm-ficha dt { font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #6D675F; }
-  .tm-ficha dd { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 18px; line-height: 1.3; color: #1A1A1A; }
+  .tm-ficha dt { font-family: 'Montserrat', 'Montserrat Fallback', sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #6D675F; }
+  .tm-ficha dd { margin: 0; font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-size: 18px; line-height: 1.3; color: #1A1A1A; }
   @media (max-width: 1100px) {
     .tm-solucoes-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tm-solucao-card:nth-child(odd)::before { display: none; }
@@ -139,9 +141,9 @@
   .tm-stop { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 36px 32px 0 0; }
   .tm-stop::before { content: ''; position: absolute; top: 0; left: 0; width: 13px; height: 13px; border-radius: 50%; border: 1px solid #C5A059; background: #0F1B29; }
   .tm-stop:last-child::before { background: #C5A059; }
-  .tm-stop-when { font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C5A059; font-weight: 500; }
-  .tm-stop h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 27px; line-height: 1.15; color: #F9F8F6; margin: 0; text-wrap: balance; }
-  .tm-stop p { font-family: 'Newsreader', serif; font-weight: 300; font-size: 15.5px; line-height: 1.75; color: #D1D5DB; margin: 0; }
+  .tm-stop-when { font-family: 'Montserrat', 'Montserrat Fallback', sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #C5A059; font-weight: 500; }
+  .tm-stop h3 { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 500; font-size: 27px; line-height: 1.15; color: #F9F8F6; margin: 0; text-wrap: balance; }
+  .tm-stop p { font-family: 'Newsreader', 'Newsreader Fallback', serif; font-weight: 300; font-size: 15.5px; line-height: 1.75; color: #D1D5DB; margin: 0; }
   @media (max-width: 860px) {
     .tm-timeline { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
     .tm-timeline::before { top: 0; bottom: 0; left: 6px; right: auto; width: 1px; height: auto; }
@@ -152,16 +154,16 @@
   /* Depoimentos: todos visíveis, um em destaque */
   .tm-quotes { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); border-top: 1px solid #1A1A1A; }
   .tm-quote-main { margin: 0; padding: 48px 56px 0 0; display: flex; flex-direction: column; gap: 28px; }
-  .tm-quote-main p { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(22px, 2.2vw, 27px); line-height: 1.45; color: #1A1A1A; margin: 0; }
+  .tm-quote-main p { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 500; font-size: clamp(22px, 2.2vw, 27px); line-height: 1.45; color: #1A1A1A; margin: 0; }
   .tm-quote-side { border-left: 1px solid #E4E1D8; display: flex; flex-direction: column; }
   .tm-quote-side blockquote { margin: 0; padding: 48px 0 36px 44px; display: flex; flex-direction: column; gap: 18px; }
   .tm-quote-side blockquote + blockquote { border-top: 1px solid #E4E1D8; padding-top: 36px; }
-  .tm-quote-side p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 20px; line-height: 1.45; color: #1A1A1A; margin: 0; }
+  .tm-quote-side p { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-weight: 500; font-size: 20px; line-height: 1.45; color: #1A1A1A; margin: 0; }
   .tm-cite { font-style: normal; display: flex; flex-direction: column; gap: 4px; }
-  .tm-cite b { font-family: 'Montserrat', sans-serif; font-size: 11.5px; letter-spacing: 0.18em; color: #1A1A1A; font-weight: 500; }
-  .tm-cite span { font-family: 'Newsreader', serif; font-size: 14.5px; color: #6D675F; }
+  .tm-cite b { font-family: 'Montserrat', 'Montserrat Fallback', sans-serif; font-size: 11.5px; letter-spacing: 0.18em; color: #1A1A1A; font-weight: 500; }
+  .tm-cite span { font-family: 'Newsreader', 'Newsreader Fallback', serif; font-size: 14.5px; color: #6D675F; }
   .tm-quotes-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-  .tm-quotes-note { font-family: 'Montserrat', sans-serif; font-size: 11.5px; letter-spacing: 0.1em; color: #6D675F; }
+  .tm-quotes-note { font-family: 'Montserrat', 'Montserrat Fallback', sans-serif; font-size: 11.5px; letter-spacing: 0.1em; color: #6D675F; }
   @media (max-width: 860px) {
     .tm-quotes { grid-template-columns: minmax(0, 1fr); }
     .tm-quote-main { padding: 36px 0; }
@@ -175,14 +177,14 @@
   .tm-ins-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .tm-ins-feature { display: flex; flex-direction: column; gap: 18px; color: inherit; }
   .tm-ins-feature .tm-ins-img { aspect-ratio: 16/10; }
-  .tm-ins-feature h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; color: #1A1A1A; margin: 0; text-wrap: balance; transition: color 0.3s ease; }
-  .tm-ins-feature p { font-family: 'Newsreader', serif; font-weight: 300; font-size: 16.5px; line-height: 1.7; color: #4a4640; margin: 0; max-width: 620px; }
-  .tm-ins-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 0.2em; color: #7A6337; font-weight: 500; }
-  .tm-ins-meta time { font-family: 'Newsreader', serif; font-size: 14px; letter-spacing: 0; color: #6D675F; font-weight: 400; }
+  .tm-ins-feature h3 { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 500; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; color: #1A1A1A; margin: 0; text-wrap: balance; transition: color 0.3s ease; }
+  .tm-ins-feature p { font-family: 'Newsreader', 'Newsreader Fallback', serif; font-weight: 300; font-size: 16.5px; line-height: 1.7; color: #4a4640; margin: 0; max-width: 620px; }
+  .tm-ins-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-family: 'Montserrat', 'Montserrat Fallback', sans-serif; font-size: 11px; letter-spacing: 0.2em; color: #7A6337; font-weight: 500; }
+  .tm-ins-meta time { font-family: 'Newsreader', 'Newsreader Fallback', serif; font-size: 14px; letter-spacing: 0; color: #6D675F; font-weight: 400; }
   .tm-ins-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #1A1A1A; }
   .tm-ins-list a { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 20px; padding: 22px 0; border-bottom: 1px solid #E4E1D8; color: inherit; }
   .tm-ins-list .tm-ins-img { aspect-ratio: 1; }
-  .tm-ins-list h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 21px; line-height: 1.2; color: #1A1A1A; margin: 8px 0 0; text-wrap: balance; transition: color 0.3s ease; }
+  .tm-ins-list h3 { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 500; font-size: 21px; line-height: 1.2; color: #1A1A1A; margin: 8px 0 0; text-wrap: balance; transition: color 0.3s ease; }
   .tm-ins-feature:hover h3, .tm-ins-list a:hover h3 { color: #7D6331; }
   .tm-ins-feature:hover .tm-img-zoom, .tm-ins-list a:hover .tm-img-zoom { transform: scale(1.05); }
   @media (max-width: 860px) {
@@ -216,15 +218,15 @@
 </head>
 <body>
 
-<div style="min-height:100vh; display:flex; flex-direction:column; background:#F9F8F6; font-family:'Newsreader',serif;">
+<div style="min-height:100vh; display:flex; flex-direction:column; background:#F9F8F6; font-family:'Newsreader','Newsreader Fallback',serif;">
 
   <!-- NAVBAR -->
   <header style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; padding:26px clamp(24px,4vw,64px); background:#F9F8F6; border-bottom:1px solid #E4E1D8; position:sticky; top:0; z-index:100;">
     <div style="display:flex; align-items:center; gap:14px;">
       <img src="../assets/logo.webp" alt="Talita Martins" style="width:44px; height:44px; object-fit:contain; flex:none;">
       <div style="display:flex; flex-direction:column; line-height:1.15;">
-        <span style="font-family:'Montserrat',sans-serif; font-size:15px; letter-spacing:0.28em; color:#1A1A1A; font-weight:500;">TALITA&nbsp;MARTINS</span>
-        <span style="font-family:'Montserrat',sans-serif; font-size:9px; letter-spacing:0.35em; color:#6D675F; margin-top:3px;">LAW FIRM</span>
+        <span style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:15px; letter-spacing:0.28em; color:#1A1A1A; font-weight:500;">TALITA&nbsp;MARTINS</span>
+        <span style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:9px; letter-spacing:0.35em; color:#6D675F; margin-top:3px;">LAW FIRM</span>
       </div>
     </div>
 
@@ -233,14 +235,14 @@
     </button>
 
     <nav class="tm-site-nav" style="display:flex; align-items:center; gap:28px; flex-wrap:wrap;">
-      <a href="#about" class="tm-nav-link" style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; padding-bottom:4px; border-bottom:1px solid transparent;">ABOUT</a>
-      <a href="#solutions" class="tm-nav-link" style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; padding-bottom:4px; border-bottom:1px solid transparent;">SOLUTIONS</a>
-      <a href="#methodology" class="tm-nav-link" style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; padding-bottom:4px; border-bottom:1px solid transparent;">METHODOLOGY</a>
-      <a href="#insights" class="tm-nav-link" style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; padding-bottom:4px; border-bottom:1px solid transparent;">INSIGHTS</a>
-      <a href="#contact" class="tm-nav-link" style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; padding-bottom:4px; border-bottom:1px solid transparent;">CONTACT</a>
+      <a href="#about" class="tm-nav-link" style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:11px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; padding-bottom:4px; border-bottom:1px solid transparent;">ABOUT</a>
+      <a href="#solutions" class="tm-nav-link" style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:11px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; padding-bottom:4px; border-bottom:1px solid transparent;">SOLUTIONS</a>
+      <a href="#methodology" class="tm-nav-link" style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:11px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; padding-bottom:4px; border-bottom:1px solid transparent;">METHODOLOGY</a>
+      <a href="#insights" class="tm-nav-link" style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:11px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; padding-bottom:4px; border-bottom:1px solid transparent;">INSIGHTS</a>
+      <a href="#contact" class="tm-nav-link" style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:11px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; padding-bottom:4px; border-bottom:1px solid transparent;">CONTACT</a>
     </nav>
 
-    <div class="tm-lang-switch" style="display:flex; align-items:center; gap:8px; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.15em; color:#1A1A1A;">
+    <div class="tm-lang-switch" style="display:flex; align-items:center; gap:8px; font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; letter-spacing:0.15em; color:#1A1A1A;">
       <a href="../index.html" class="tm-lang-inactive" style="color:#6D675F; cursor:pointer; text-decoration:none;">PT</a>
       <span style="color:#8a8378;">|</span>
       <span style="border-bottom:1px solid #1A1A1A; padding-bottom:2px; cursor:pointer;">EN</span>
@@ -254,24 +256,24 @@
 
     <!-- LEFT: copy -->
     <div style="flex:1 1 50%; min-width:260px; display:flex; flex-direction:column; justify-content:center; padding:48px clamp(24px,6vw,96px) 48px; gap:28px; position:relative; z-index:1;">
-      <span style="font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.32em; color:#7D6331; font-weight:500;">ESTATE & REAL ESTATE LAW</span>
+      <span style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; letter-spacing:0.32em; color:#7D6331; font-weight:500;">ESTATE & REAL ESTATE LAW</span>
 
-      <h1 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(42px,5vw,62px); line-height:1.16; color:#1A1A1A; margin:0; max-width:620px;">Buying a property is a <em style="font-style:italic; color:#7D6331;">wealth</em> decision. Treat it like one.</h1>
+      <h1 style="font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif; font-weight:500; font-size:clamp(42px,5vw,62px); line-height:1.16; color:#1A1A1A; margin:0; max-width:620px;">Buying a property is a <em style="font-style:italic; color:#7D6331;">wealth</em> decision. Treat it like one.</h1>
 
-      <p style="font-family:'Newsreader',serif; font-weight:300; font-size:18.5px; line-height:1.75; color:#4a4640; max-width:480px; margin:0;">Specialized legal advisory for real estate purchases in Ceará, acting before you sign, so every clause, certificate, and registration supports the decision you're making.</p>
+      <p style="font-family:'Newsreader','Newsreader Fallback',serif; font-weight:300; font-size:18.5px; line-height:1.75; color:#4a4640; max-width:480px; margin:0;">Specialized legal advisory for real estate purchases in Ceará, acting before you sign, so every clause, certificate, and registration supports the decision you're making.</p>
 
       <div style="display:flex; align-items:center; gap:28px; flex-wrap:wrap; margin-top:12px;">
-        <a href="https://wa.me/5585998159552?text=Hello%2C%20I%27d%20like%20to%20speak%20with%20the%20lawyer%20before%20signing." target="_blank" rel="noopener" class="tm-btn-dark" style="display:inline-flex; align-items:center; gap:14px; padding:20px 32px; border:1px solid #1A1A1A; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; transition:all 0.35s ease;">SPEAK WITH THE LAWYER BEFORE SIGNING <span>→</span></a>
+        <a href="https://wa.me/5585998159552?text=Hello%2C%20I%27d%20like%20to%20speak%20with%20the%20lawyer%20before%20signing." target="_blank" rel="noopener" class="tm-btn-dark" style="display:inline-flex; align-items:center; gap:14px; padding:20px 32px; border:1px solid #1A1A1A; font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; transition:all 0.35s ease;">SPEAK WITH THE LAWYER BEFORE SIGNING <span>→</span></a>
 
-        <a href="#methodology" class="tm-link-gold" style="display:inline-flex; align-items:center; gap:10px; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; border-bottom:1px solid #1A1A1A; padding-bottom:4px; transition:color 0.3s ease, border-color 0.3s ease;">SEE THE METHODOLOGY</a>
+        <a href="#methodology" class="tm-link-gold" style="display:inline-flex; align-items:center; gap:10px; font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; border-bottom:1px solid #1A1A1A; padding-bottom:4px; transition:color 0.3s ease, border-color 0.3s ease;">SEE THE METHODOLOGY</a>
       </div>
 
-      <p style="font-family:'Newsreader',serif; font-weight:300; font-size:14.5px; line-height:1.6; color:#8a8378; max-width:440px; margin:0;">Discreet, strategic representation for buyers, investors, families, and foreign nationals interested in real estate in Ceará.</p>
+      <p style="font-family:'Newsreader','Newsreader Fallback',serif; font-weight:300; font-size:14.5px; line-height:1.6; color:#8a8378; max-width:440px; margin:0;">Discreet, strategic representation for buyers, investors, families, and foreign nationals interested in real estate in Ceará.</p>
     </div>
 
     <!-- RIGHT: image -->
     <div class="tm-hero-image" style="flex:1 1 50%; min-width:260px; min-height:640px; position:relative; z-index:1;">
-      <img src="../assets/resHeroEditorial.webp" alt="Attorney Talita Martins in her office with a panoramic view" style="width:100%; height:100%; object-fit:cover; display:block;">
+      <img src="../assets/resHeroEditorial.webp" alt="Attorney Talita Martins in her office with a panoramic view" style="width:100%; height:100%; object-fit:cover; display:block;" srcset="../assets/resHeroEditorial-480.webp 480w, ../assets/resHeroEditorial-800.webp 800w, ../assets/resHeroEditorial.webp 1300w" sizes="(max-width: 860px) 100vw, 50vw" width="1300" height="1951" fetchpriority="high">
     </div>
 
   </div>
@@ -287,7 +289,7 @@
 
     <div class="tm-solucoes-row reveal-stagger">
       <a href="assessoria-compra-imoveis.html" class="tm-solucao-card">
-        <div class="tm-solucao-img"><img src="../assets/resServico01.webp" alt="Luxury architectural facade for purchase advisory" class="tm-img-zoom" width="1024" height="1024" loading="lazy"></div>
+        <div class="tm-solucao-img"><img src="../assets/resServico01.webp" alt="Luxury architectural facade for purchase advisory" class="tm-img-zoom" srcset="../assets/resServico01-480.webp 480w, ../assets/resServico01-800.webp 800w, ../assets/resServico01.webp 1024w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 25vw" width="1024" height="1024" loading="lazy" decoding="async"></div>
         <h3>Legal Advisory for Real Estate Purchase</h3>
         <p>Buying a property involves silent decisions that can compromise your wealth years later. This advisory follows the process from negotiation to final registration, reviewing what most buyers never read.</p>
         <dl class="tm-ficha">
@@ -297,7 +299,7 @@
         </dl>
       </a>
       <a href="due-diligence-imobiliaria.html" class="tm-solucao-card">
-        <div class="tm-solucao-img"><img src="../assets/resServico02.webp" alt="Sophisticated interior for real estate due diligence" class="tm-img-zoom" width="1086" height="1448" loading="lazy"></div>
+        <div class="tm-solucao-img"><img src="../assets/resServico02.webp" alt="Sophisticated interior for real estate due diligence" class="tm-img-zoom" srcset="../assets/resServico02-480.webp 480w, ../assets/resServico02-800.webp 800w, ../assets/resServico02.webp 1086w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 25vw" width="1086" height="1448" loading="lazy" decoding="async"></div>
         <h3>Real Estate Due Diligence</h3>
         <p>Every title record tells a story. It doesn&#x27;t always show up on first reading. Due diligence investigates liens, restrictions, and hidden risks before they become part of your wealth.</p>
         <dl class="tm-ficha">
@@ -307,7 +309,7 @@
         </dl>
       </a>
       <a href="regularizacao-imoveis.html" class="tm-solucao-card">
-        <div class="tm-solucao-img"><img src="../assets/resServico03.webp" alt="Mirrored glass facade at sunset for property regularization" class="tm-img-zoom" width="1100" height="1375" loading="lazy"></div>
+        <div class="tm-solucao-img"><img src="../assets/resServico03.webp" alt="Mirrored glass facade at sunset for property regularization" class="tm-img-zoom" srcset="../assets/resServico03-480.webp 480w, ../assets/resServico03-800.webp 800w, ../assets/resServico03.webp 1100w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 25vw" width="1100" height="1375" loading="lazy" decoding="async"></div>
         <h3>Property Regularization</h3>
         <p>An irregular property carries pent-up value. Regularization restores a property to its full standing: legal, registral, and patrimonial, recovering what it&#x27;s actually worth.</p>
         <dl class="tm-ficha">
@@ -317,7 +319,7 @@
         </dl>
       </a>
       <a href="planejamento-patrimonial.html" class="tm-solucao-card">
-        <div class="tm-solucao-img"><img src="../assets/resServico04.webp" alt="Sophisticated office with a bookshelf for estate planning" class="tm-img-zoom" width="1100" height="1375" loading="lazy"></div>
+        <div class="tm-solucao-img"><img src="../assets/resServico04.webp" alt="Sophisticated office with a bookshelf for estate planning" class="tm-img-zoom" srcset="../assets/resServico04-480.webp 480w, ../assets/resServico04-800.webp 800w, ../assets/resServico04.webp 1100w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 25vw" width="1100" height="1375" loading="lazy" decoding="async"></div>
         <h3>Estate Planning</h3>
         <p>How a property is acquired determines how it will be protected, passed on, and transferred. Estate planning structures that decision before it needs to be corrected.</p>
         <dl class="tm-ficha">
@@ -336,30 +338,30 @@
 
       <!-- Column 1: text 40% -->
       <div style="flex:1 1 40%; min-width:320px; display:flex; flex-direction:column; gap:26px; justify-content:center;">
-        <span style="font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.32em; color:#7D6331; font-weight:500;">ABOUT THE LAWYER</span>
+        <span style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; letter-spacing:0.32em; color:#7D6331; font-weight:500;">ABOUT THE LAWYER</span>
 
-        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(32px,3.4vw,44px); line-height:1.28; color:#1A1A1A; margin:0;">Acting before the problem, not after it.</h2>
+        <h2 style="font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif; font-weight:500; font-size:clamp(32px,3.4vw,44px); line-height:1.28; color:#1A1A1A; margin:0;">Acting before the problem, not after it.</h2>
 
-        <p style="font-family:'Newsreader',serif; font-weight:500; font-size:18.5px; line-height:1.7; color:#1A1A1A; margin:0;">A practice built around a single principle: preventing loss before it happens.</p>
+        <p style="font-family:'Newsreader','Newsreader Fallback',serif; font-weight:500; font-size:18.5px; line-height:1.7; color:#1A1A1A; margin:0;">A practice built around a single principle: preventing loss before it happens.</p>
 
-        <p style="font-family:'Newsreader',serif; font-weight:300; font-size:17px; line-height:1.8; color:#4a4640; margin:0;">Most legal problems in a real estate purchase could have been avoided, not fixed: avoided. That realization, repeated in cases that came in too late, is what shaped my practice around the moment before signing.</p>
+        <p style="font-family:'Newsreader','Newsreader Fallback',serif; font-weight:300; font-size:17px; line-height:1.8; color:#4a4640; margin:0;">Most legal problems in a real estate purchase could have been avoided, not fixed: avoided. That realization, repeated in cases that came in too late, is what shaped my practice around the moment before signing.</p>
 
-        <p style="font-family:'Newsreader',serif; font-weight:300; font-size:17px; line-height:1.8; color:#4a4640; margin:0;">Licensed with the Ceará Bar Association (OAB/CE), I dedicate my practice to Real Estate and Estate Law, with a specific focus: buyers, investors, and families who treat a property purchase as what it actually is: a long-term wealth decision, not an isolated event.</p>
+        <p style="font-family:'Newsreader','Newsreader Fallback',serif; font-weight:300; font-size:17px; line-height:1.8; color:#4a4640; margin:0;">Licensed with the Ceará Bar Association (OAB/CE), I dedicate my practice to Real Estate and Estate Law, with a specific focus: buyers, investors, and families who treat a property purchase as what it actually is: a long-term wealth decision, not an isolated event.</p>
 
-        <p style="font-family:'Newsreader',serif; font-weight:300; font-size:17px; line-height:1.8; color:#4a4640; margin:0;">I work with a limited number of cases at a time. Not as a claim to exclusivity, but because due diligence, contract review, and registration follow-through demand attention that can't be split.</p>
+        <p style="font-family:'Newsreader','Newsreader Fallback',serif; font-weight:300; font-size:17px; line-height:1.8; color:#4a4640; margin:0;">I work with a limited number of cases at a time. Not as a claim to exclusivity, but because due diligence, contract review, and registration follow-through demand attention that can't be split.</p>
 
-        <a href="#methodology" class="tm-link-gold" style="display:inline-flex; align-items:center; gap:12px; align-self:flex-start; margin-top:8px; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; border-bottom:1px solid #1A1A1A; padding-bottom:4px; transition:color 0.3s ease, border-color 0.3s ease;">SEE THE METHODOLOGY <span>→</span></a>
+        <a href="#methodology" class="tm-link-gold" style="display:inline-flex; align-items:center; gap:12px; align-self:flex-start; margin-top:8px; font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; border-bottom:1px solid #1A1A1A; padding-bottom:4px; transition:color 0.3s ease, border-color 0.3s ease;">SEE THE METHODOLOGY <span>→</span></a>
 
-        <span style="font-family:'Montserrat',sans-serif; font-size:11.5px; letter-spacing:0.1em; color:#6D675F; margin-top:-6px;">OAB/CE 49.364 | Real Estate and Estate Law</span>
+        <span style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:11.5px; letter-spacing:0.1em; color:#6D675F; margin-top:-6px;">OAB/CE 49.364 | Real Estate and Estate Law</span>
       </div>
 
       <!-- Column 2: diptych 60% -->
       <div style="flex:1 1 55%; min-width:340px; position:relative; padding-bottom:60px; padding-right:40px; display:flex;">
         <div class="tm-sobre-img-main" style="flex:1; width:100%; overflow:hidden;">
-          <img src="../assets/resSobrePrincipal.webp" alt="Portrait of attorney Talita Martins" style="width:100%; height:100%; object-fit:cover; display:block;">
+          <img src="../assets/resSobrePrincipal.webp" alt="Portrait of attorney Talita Martins" style="width:100%; height:100%; object-fit:cover; display:block;" srcset="../assets/resSobrePrincipal-480.webp 480w, ../assets/resSobrePrincipal-800.webp 800w, ../assets/resSobrePrincipal.webp 1300w" sizes="(max-width: 860px) 100vw, 45vw" width="1300" height="1950" loading="lazy" decoding="async">
         </div>
         <div style="position:absolute; right:0; bottom:0; width:42%; aspect-ratio:5/4; overflow:hidden; box-shadow:0 18px 40px -12px rgba(15,27,41,0.28); border:6px solid #ECE9E4;">
-          <img src="../assets/resSobreSecundaria.webp" alt="Abstract architectural detail" style="width:100%; height:100%; object-fit:cover; display:block;">
+          <img src="../assets/resSobreSecundaria.webp" alt="Abstract architectural detail" style="width:100%; height:100%; object-fit:cover; display:block;" srcset="../assets/resSobreSecundaria-480.webp 480w, ../assets/resSobreSecundaria.webp 1024w" sizes="(max-width: 860px) 42vw, 22vw" width="1024" height="1024" loading="lazy" decoding="async">
         </div>
       </div>
 
@@ -398,7 +400,7 @@
       </li>
     </ol>
 
-    <a href="https://wa.me/5585998159552?text=Hello%2C%20I%27d%20like%20to%20start%20a%20diagnosis%20of%20my%20purchase." target="_blank" rel="noopener" class="tm-btn-light" style="display:inline-flex; align-items:center; gap:14px; padding:20px 32px; border:1px solid #F9F8F6; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.2em; color:#F9F8F6; text-decoration:none; transition:all 0.35s ease;">START THE DIAGNOSIS OF MY PURCHASE <span>→</span></a>
+    <a href="https://wa.me/5585998159552?text=Hello%2C%20I%27d%20like%20to%20start%20a%20diagnosis%20of%20my%20purchase." target="_blank" rel="noopener" class="tm-btn-light" style="display:inline-flex; align-items:center; gap:14px; padding:20px 32px; border:1px solid #F9F8F6; font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; letter-spacing:0.2em; color:#F9F8F6; text-decoration:none; transition:all 0.35s ease;">START THE DIAGNOSIS OF MY PURCHASE <span>→</span></a>
   </section>
 
   <!-- SECTION 5: TESTIMONIALS -->
@@ -428,7 +430,7 @@
 
     <div class="tm-quotes-foot">
       <span class="tm-quotes-note">Testimonials from real clients, shared with permission.</span>
-      <a href="https://wa.me/5585998159552?text=Hello%2C%20I%20saw%20your%20success%20stories%20and%20would%20like%20to%20speak%20with%20the%20lawyer." target="_blank" rel="noopener" class="tm-btn-dark" style="display:inline-flex; align-items:center; gap:14px; padding:20px 32px; border:1px solid #1A1A1A; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; transition:all 0.35s ease;">SPEAK WITH THE LAWYER ON WHATSAPP <span>→</span></a>
+      <a href="https://wa.me/5585998159552?text=Hello%2C%20I%20saw%20your%20success%20stories%20and%20would%20like%20to%20speak%20with%20the%20lawyer." target="_blank" rel="noopener" class="tm-btn-dark" style="display:inline-flex; align-items:center; gap:14px; padding:20px 32px; border:1px solid #1A1A1A; font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; transition:all 0.35s ease;">SPEAK WITH THE LAWYER ON WHATSAPP <span>→</span></a>
     </div>
   </section>
 
@@ -443,28 +445,28 @@
 
     <div class="tm-ins-row">
       <a href="insights/due-diligence-terrenos-praia.html" class="tm-ins-feature">
-        <div class="tm-ins-img"><img src="../assets/resInsight01.webp" alt="Editorial photo: dunes and beachfront land in Ceará" class="tm-img-zoom" width="1448" height="1086" loading="lazy"></div>
+        <div class="tm-ins-img"><img src="../assets/resInsight01.webp" alt="Editorial photo: dunes and beachfront land in Ceará" class="tm-img-zoom" srcset="../assets/resInsight01-480.webp 480w, ../assets/resInsight01-800.webp 800w, ../assets/resInsight01.webp 1448w" sizes="(max-width: 860px) 100vw, 55vw" width="1448" height="1086" loading="lazy" decoding="async"></div>
         <div class="tm-ins-meta"><span>TITLE SECURITY</span><time datetime="2026-08-04">August 4, 2026</time></div>
         <h3>Real Estate Due Diligence for Beachfront Land in Ceará: How to Mitigate Environmental and Title Risks.</h3>
         <p>An in-depth look at checking marine-land boundaries, environmental permits, and the importance of a full title search before acquiring luxury coastal properties.</p>
       </a>
       <ul class="tm-ins-list">
         <li><a href="insights/aquisicao-imoveis-estrangeiros.html">
-          <div class="tm-ins-img"><img src="../assets/resInsight02.webp" alt="Editorial photo: contemporary seaside skyline" class="tm-img-zoom" width="881" height="500" loading="lazy"></div>
+          <div class="tm-ins-img"><img src="../assets/resInsight02.webp" alt="Editorial photo: contemporary seaside skyline" class="tm-img-zoom" srcset="../assets/resInsight02-200.webp 200w, ../assets/resInsight02.webp 881w" sizes="(max-width: 480px) 72px, 96px" width="881" height="500" loading="lazy" decoding="async"></div>
           <div>
             <div class="tm-ins-meta"><span>INTERNATIONAL INVESTMENT</span><time datetime="2026-08-04">August 4, 2026</time></div>
             <h3>Real Estate Acquisition by Foreigners in Brazil</h3>
           </div>
         </a></li>
         <li><a href="insights/holding-familiar-patrimonial.html">
-          <div class="tm-ins-img"><img src="../assets/resInsight03.webp" alt="Editorial photo: concrete and natural light, luxury architecture" class="tm-img-zoom" width="1448" height="1086" loading="lazy"></div>
+          <div class="tm-ins-img"><img src="../assets/resInsight03.webp" alt="Editorial photo: concrete and natural light, luxury architecture" class="tm-img-zoom" srcset="../assets/resInsight03-200.webp 200w, ../assets/resInsight03.webp 1448w" sizes="(max-width: 480px) 72px, 96px" width="1448" height="1086" loading="lazy" decoding="async"></div>
           <div>
             <div class="tm-ins-meta"><span>ESTATE PLANNING</span><time datetime="2026-08-04">August 4, 2026</time></div>
             <h3>Family Holding Companies in High-End Asset Management</h3>
           </div>
         </a></li>
         <li><a href="insights/clausulas-contrato-compra-venda.html">
-          <div class="tm-ins-img"><img src="../assets/resInsight05.webp" alt="Real estate purchase contract with a fountain pen" class="tm-img-zoom" width="1774" height="887" loading="lazy"></div>
+          <div class="tm-ins-img"><img src="../assets/resInsight05.webp" alt="Real estate purchase contract with a fountain pen" class="tm-img-zoom" srcset="../assets/resInsight05-200.webp 200w, ../assets/resInsight05.webp 1774w" sizes="(max-width: 480px) 72px, 96px" width="1774" height="887" loading="lazy" decoding="async"></div>
           <div>
             <div class="tm-ins-meta"><span>CONTRACTS</span><time datetime="2026-08-04">August 4, 2026</time></div>
             <h3>Contract Clauses Every Buyer Should Review Before Signing</h3>
@@ -479,25 +481,25 @@
 
     <div style="flex:1 1 38%; min-width:300px; display:flex; flex-direction:column; gap:22px;">
       <div class="tm-sec-top"><span class="tm-sec-label">FREQUENTLY ASKED QUESTIONS</span></div>
-      <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(30px,3.4vw,42px); line-height:1.28; color:#1A1A1A; margin:0;">Answers for strategic decisions.</h2>
-      <p style="font-family:'Newsreader',serif; font-weight:300; font-size:17.5px; line-height:1.75; color:#4a4640; margin:0; max-width:440px;">Here are the most common questions from domestic and international investors about legal security, wealth structuring, and the high-end real estate market in Ceará.</p>
+      <h2 style="font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif; font-weight:500; font-size:clamp(30px,3.4vw,42px); line-height:1.28; color:#1A1A1A; margin:0;">Answers for strategic decisions.</h2>
+      <p style="font-family:'Newsreader','Newsreader Fallback',serif; font-weight:300; font-size:17.5px; line-height:1.75; color:#4a4640; margin:0; max-width:440px;">Here are the most common questions from domestic and international investors about legal security, wealth structuring, and the high-end real estate market in Ceará.</p>
     </div>
 
     <div style="flex:1 1 55%; min-width:320px; display:flex; flex-direction:column; border-top:1px solid #E4E1D8;">
       <details class="tm-faq-item" open>
-        <summary><h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:21px; color:#1A1A1A; margin:0;">01. Do I need a lawyer to buy a property, even with a real estate agent involved?</h3><span class="tm-faq-icon">+</span></summary>
+        <summary><h3 style="font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif; font-weight:500; font-size:21px; color:#1A1A1A; margin:0;">01. Do I need a lawyer to buy a property, even with a real estate agent involved?</h3><span class="tm-faq-icon">+</span></summary>
         <p class="tm-faq-answer">Yes. The agent handles the commercial negotiation; the lawyer reviews the legal security of the deal: title records, certificates, liens, and contract clauses. These are complementary roles, not substitutes for one another.</p>
       </details>
       <details class="tm-faq-item">
-        <summary><h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:21px; color:#1A1A1A; margin:0;">02. What is real estate due diligence and why is it necessary?</h3><span class="tm-faq-icon">+</span></summary>
+        <summary><h3 style="font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif; font-weight:500; font-size:21px; color:#1A1A1A; margin:0;">02. What is real estate due diligence and why is it necessary?</h3><span class="tm-faq-icon">+</span></summary>
         <p class="tm-faq-answer">It's an investigation of a property's legal standing and the parties involved: title history, sellers' personal certificates, and the existence of liens such as mortgages, attachments, or fiduciary liens. It reveals risks that don't show up in the listing or the site visit.</p>
       </details>
       <details class="tm-faq-item">
-        <summary><h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:21px; color:#1A1A1A; margin:0;">03. Can foreigners buy property in Ceará?</h3><span class="tm-faq-icon">+</span></summary>
+        <summary><h3 style="font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif; font-weight:500; font-size:21px; color:#1A1A1A; margin:0;">03. Can foreigners buy property in Ceará?</h3><span class="tm-faq-icon">+</span></summary>
         <p class="tm-faq-answer">As a general rule, yes, with specific requirements that vary depending on the type of property (urban or rural) and the buyer's nationality. Legal advisory covers documentation, power of attorney, foreign exchange, and the acquisition structure suited to each case.</p>
       </details>
       <details class="tm-faq-item">
-        <summary><h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:21px; color:#1A1A1A; margin:0;">04. What happens if the property has issues on its title record?</h3><span class="tm-faq-icon">+</span></summary>
+        <summary><h3 style="font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif; font-weight:500; font-size:21px; color:#1A1A1A; margin:0;">04. What happens if the property has issues on its title record?</h3><span class="tm-faq-icon">+</span></summary>
         <p class="tm-faq-answer">Depending on the nature of the issue, it may be possible to negotiate regularization as a condition of the contract, adjust the price, or advise walking away from the deal; the decision always rests with the client, based on a clear risk assessment.</p>
       </details>
     </div>
@@ -505,11 +507,11 @@
 
   <!-- SECTION 8: CONTACT -->
   <section id="contact" class="reveal" style="background:#0F1B29; padding:120px clamp(24px,6vw,96px); display:flex; flex-direction:column; align-items:center; gap:22px; text-align:center;">
-    <span style="font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.32em; color:#C5A059; font-weight:500;">CONTACT</span>
-    <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(30px,3.4vw,44px); line-height:1.28; color:#F9F8F6; margin:0; max-width:680px;">Ready to treat your purchase as the wealth decision it is.</h2>
-    <p style="font-family:'Newsreader',serif; font-weight:300; font-size:17.5px; line-height:1.75; color:#D1D5DB; margin:10px 0 0; max-width:520px;">Reach out directly via WhatsApp to schedule a strategic conversation about your property.</p>
-    <a href="https://wa.me/5585998159552?text=Hello%2C%20I%27d%20like%20to%20schedule%20a%20strategic%20conversation." target="_blank" rel="noopener" class="tm-btn-light" style="display:inline-flex; align-items:center; gap:14px; margin-top:18px; padding:20px 32px; border:1px solid #F9F8F6; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.2em; color:#F9F8F6; text-decoration:none; transition:all 0.35s ease;">MESSAGE ON WHATSAPP <span>→</span></a>
-    <a href="mailto:tmadvocacia@talitamartins.com" style="font-family:'Newsreader',serif; font-size:15.5px; color:#9aa4ae; text-decoration:none; margin-top:6px;">tmadvocacia@talitamartins.com</a>
+    <span style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; letter-spacing:0.32em; color:#C5A059; font-weight:500;">CONTACT</span>
+    <h2 style="font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif; font-weight:500; font-size:clamp(30px,3.4vw,44px); line-height:1.28; color:#F9F8F6; margin:0; max-width:680px;">Ready to treat your purchase as the wealth decision it is.</h2>
+    <p style="font-family:'Newsreader','Newsreader Fallback',serif; font-weight:300; font-size:17.5px; line-height:1.75; color:#D1D5DB; margin:10px 0 0; max-width:520px;">Reach out directly via WhatsApp to schedule a strategic conversation about your property.</p>
+    <a href="https://wa.me/5585998159552?text=Hello%2C%20I%27d%20like%20to%20schedule%20a%20strategic%20conversation." target="_blank" rel="noopener" class="tm-btn-light" style="display:inline-flex; align-items:center; gap:14px; margin-top:18px; padding:20px 32px; border:1px solid #F9F8F6; font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; letter-spacing:0.2em; color:#F9F8F6; text-decoration:none; transition:all 0.35s ease;">MESSAGE ON WHATSAPP <span>→</span></a>
+    <a href="mailto:tmadvocacia@talitamartins.com" style="font-family:'Newsreader','Newsreader Fallback',serif; font-size:15.5px; color:#9aa4ae; text-decoration:none; margin-top:6px;">tmadvocacia@talitamartins.com</a>
   </section>
 
   </main>
@@ -523,32 +525,32 @@
         <div style="display:flex; align-items:center; gap:14px;">
           <img src="../assets/logo.webp" alt="Talita Martins" style="width:40px; height:40px; object-fit:contain; flex:none;">
           <div style="display:flex; flex-direction:column; line-height:1.15;">
-            <span style="font-family:'Montserrat',sans-serif; font-size:13px; letter-spacing:0.26em; color:#F9F8F6; font-weight:500;">TALITA&nbsp;MARTINS</span>
-            <span style="font-family:'Montserrat',sans-serif; font-size:8px; letter-spacing:0.32em; color:#9aa4ae; margin-top:3px;">LAW FIRM</span>
+            <span style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:13px; letter-spacing:0.26em; color:#F9F8F6; font-weight:500;">TALITA&nbsp;MARTINS</span>
+            <span style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:8px; letter-spacing:0.32em; color:#9aa4ae; margin-top:3px;">LAW FIRM</span>
           </div>
         </div>
-        <p style="font-family:'Newsreader',serif; font-weight:300; font-size:15.5px; line-height:1.7; color:#D1D5DB; margin:0; max-width:260px;">Real Estate and Estate Planning Law.</p>
+        <p style="font-family:'Newsreader','Newsreader Fallback',serif; font-weight:300; font-size:15.5px; line-height:1.7; color:#D1D5DB; margin:0; max-width:260px;">Real Estate and Estate Planning Law.</p>
       </div>
 
       <div style="flex:1 1 160px; min-width:160px; display:flex; flex-direction:column; gap:14px;">
-        <span style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C5A059; font-weight:500; margin-bottom:6px;">NAVIGATION</span>
-        <a href="#about" class="tm-footer-link" style="font-family:'Newsreader',serif; font-size:15.5px; color:#D1D5DB; text-decoration:none;">About</a>
-        <a href="#solutions" class="tm-footer-link" style="font-family:'Newsreader',serif; font-size:15.5px; color:#D1D5DB; text-decoration:none;">Solutions</a>
-        <a href="#methodology" class="tm-footer-link" style="font-family:'Newsreader',serif; font-size:15.5px; color:#D1D5DB; text-decoration:none;">Methodology</a>
-        <a href="#insights" class="tm-footer-link" style="font-family:'Newsreader',serif; font-size:15.5px; color:#D1D5DB; text-decoration:none;">Insights</a>
-        <a href="#faq" class="tm-footer-link" style="font-family:'Newsreader',serif; font-size:15.5px; color:#D1D5DB; text-decoration:none;">FAQ</a>
+        <span style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C5A059; font-weight:500; margin-bottom:6px;">NAVIGATION</span>
+        <a href="#about" class="tm-footer-link" style="font-family:'Newsreader','Newsreader Fallback',serif; font-size:15.5px; color:#D1D5DB; text-decoration:none;">About</a>
+        <a href="#solutions" class="tm-footer-link" style="font-family:'Newsreader','Newsreader Fallback',serif; font-size:15.5px; color:#D1D5DB; text-decoration:none;">Solutions</a>
+        <a href="#methodology" class="tm-footer-link" style="font-family:'Newsreader','Newsreader Fallback',serif; font-size:15.5px; color:#D1D5DB; text-decoration:none;">Methodology</a>
+        <a href="#insights" class="tm-footer-link" style="font-family:'Newsreader','Newsreader Fallback',serif; font-size:15.5px; color:#D1D5DB; text-decoration:none;">Insights</a>
+        <a href="#faq" class="tm-footer-link" style="font-family:'Newsreader','Newsreader Fallback',serif; font-size:15.5px; color:#D1D5DB; text-decoration:none;">FAQ</a>
       </div>
 
       <div style="flex:1 1 220px; min-width:220px; display:flex; flex-direction:column; gap:14px;">
-        <span style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C5A059; font-weight:500; margin-bottom:6px;">ADDRESS</span>
-        <p style="font-family:'Newsreader',serif; font-weight:300; font-size:15.5px; line-height:1.75; color:#D1D5DB; margin:0;">Av. Desembargador Moreira, 1300, Aldeota<br>Fortaleza, CE, Brazil</p>
+        <span style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C5A059; font-weight:500; margin-bottom:6px;">ADDRESS</span>
+        <p style="font-family:'Newsreader','Newsreader Fallback',serif; font-weight:300; font-size:15.5px; line-height:1.75; color:#D1D5DB; margin:0;">Av. Desembargador Moreira, 1300, Aldeota<br>Fortaleza, CE, Brazil</p>
       </div>
 
       <div style="flex:1 1 200px; min-width:200px; display:flex; flex-direction:column; gap:14px;">
-        <span style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C5A059; font-weight:500; margin-bottom:6px;">CONTACT</span>
-        <a href="https://wa.me/5585998159552" target="_blank" rel="noopener" class="tm-footer-link" style="font-family:'Newsreader',serif; font-size:15.5px; color:#D1D5DB; text-decoration:none;">WhatsApp: +55 85 99815-9552</a>
-        <a href="mailto:tmadvocacia@talitamartins.com" class="tm-footer-link" style="font-family:'Newsreader',serif; font-size:15.5px; color:#D1D5DB; text-decoration:none;">tmadvocacia@talitamartins.com</a>
-        <div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.15em; color:#D1D5DB;">
+        <span style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:11px; letter-spacing:0.2em; color:#C5A059; font-weight:500; margin-bottom:6px;">CONTACT</span>
+        <a href="https://wa.me/5585998159552" target="_blank" rel="noopener" class="tm-footer-link" style="font-family:'Newsreader','Newsreader Fallback',serif; font-size:15.5px; color:#D1D5DB; text-decoration:none;">WhatsApp: +55 85 99815-9552</a>
+        <a href="mailto:tmadvocacia@talitamartins.com" class="tm-footer-link" style="font-family:'Newsreader','Newsreader Fallback',serif; font-size:15.5px; color:#D1D5DB; text-decoration:none;">tmadvocacia@talitamartins.com</a>
+        <div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; letter-spacing:0.15em; color:#D1D5DB;">
           <a href="../index.html" class="tm-footer-link" style="cursor:pointer; color:#D1D5DB;">PT</a>
           <span style="color:#5c6773;">|</span>
           <span style="border-bottom:1px solid #F9F8F6; padding-bottom:2px; color:#F9F8F6; cursor:pointer;">EN</span>
@@ -558,10 +560,10 @@
     </div>
 
     <div style="border-top:1px solid #24313f; padding:28px 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
-      <span style="font-family:'Newsreader',serif; font-size:13.5px; color:#8a94a0;">© 2026 Talita Martins Advocacia. All rights reserved. OAB/CE No. 49.364.</span>
+      <span style="font-family:'Newsreader','Newsreader Fallback',serif; font-size:13.5px; color:#8a94a0;">© 2026 Talita Martins Advocacia. All rights reserved. OAB/CE No. 49.364.</span>
       <div style="display:flex; gap:24px;">
-        <a href="#" class="tm-footer-bottom-link" style="font-family:'Newsreader',serif; font-size:13.5px; color:#8a94a0; text-decoration:none;">Terms of Use</a>
-        <a href="#" class="tm-footer-bottom-link" style="font-family:'Newsreader',serif; font-size:13.5px; color:#8a94a0; text-decoration:none;">Privacy Policy</a>
+        <a href="#" class="tm-footer-bottom-link" style="font-family:'Newsreader','Newsreader Fallback',serif; font-size:13.5px; color:#8a94a0; text-decoration:none;">Terms of Use</a>
+        <a href="#" class="tm-footer-bottom-link" style="font-family:'Newsreader','Newsreader Fallback',serif; font-size:13.5px; color:#8a94a0; text-decoration:none;">Privacy Policy</a>
       </div>
     </div>
   </footer>
