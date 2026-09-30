@@ -24,10 +24,10 @@
   --border: #E4E1D8;
   --border-dark: #24313f;
 
-  --font-display: 'Cormorant Garamond', serif;
-  --font-alt: 'Playfair Display', serif;
-  --font-label: 'Montserrat', sans-serif;
-  --font-body: 'Newsreader', serif;
+  --font-display: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif;
+  --font-alt: 'Playfair Display', 'Playfair Display Fallback', serif;
+  --font-label: 'Montserrat', 'Montserrat Fallback', sans-serif;
+  --font-body: 'Newsreader', 'Newsreader Fallback', serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
