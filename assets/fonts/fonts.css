@@ -1,7 +1,7 @@
 /* Fontes hospedadas no próprio site (subconjunto latino do Google Fonts, licença SIL Open Font License 1.1).
    Cada família tem uma fonte provisória ("Fallback") com medidas ajustadas para ocupar o mesmo espaço
    enquanto a fonte real carrega. Isso evita que o texto mude de tamanho e empurre a página (CLS).
-   Medidas calculadas com fontTools contra Times New Roman e Arial, no peso usado nos títulos e textos. */
+   Medidas calculadas com fontTools contra Times New Roman e Arial, no peso usado nos títulos e textos (Newsreader em 400). */
 
 @font-face {
   font-family: 'Cormorant Garamond';
@@ -69,7 +69,7 @@
   font-family: 'Newsreader Fallback';
   font-style: normal;
   src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Tinos');
-  size-adjust: 101.92%; ascent-override: 72.12%; descent-override: 26.00%; line-gap-override: 0%;
+  size-adjust: 104.78%; ascent-override: 70.15%; descent-override: 25.29%; line-gap-override: 0%;
 }
 @font-face {
   font-family: 'Newsreader Fallback';
