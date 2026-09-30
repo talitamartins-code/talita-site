@@ -77,7 +77,6 @@
 
     .tm-sobre-row { flex-wrap: wrap !important; }
     .tm-sobre-row > * { min-width: 100% !important; }
-    .tm-sobre-img-main { min-height: 380px !important; }
 
 
 
@@ -175,8 +174,8 @@
   .tm-ins-row { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 56px; align-items: start; }
   .tm-ins-img { overflow: hidden; }
   .tm-ins-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .tm-ins-feature { display: flex; flex-direction: column; gap: 18px; color: inherit; }
-  .tm-ins-feature .tm-ins-img { aspect-ratio: 16/10; }
+  .tm-ins-feature { display: flex; flex-direction: column; color: inherit; }
+  .tm-ins-feature .tm-ins-img { aspect-ratio: 3/2; }
   .tm-ins-feature h3 { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-weight: 500; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; color: #1A1A1A; margin: 0; text-wrap: balance; transition: color 0.3s ease; }
   .tm-ins-feature p { font-family: 'Newsreader', 'Newsreader Fallback', serif; font-weight: 300; font-size: 16.5px; line-height: 1.7; color: #4a4640; margin: 0; max-width: 620px; }
   .tm-ins-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-family: 'Montserrat', 'Montserrat Fallback', sans-serif; font-size: 11px; letter-spacing: 0.2em; color: #7A6337; font-weight: 500; }
@@ -192,6 +191,24 @@
   }
   @media (max-width: 480px) {
     .tm-ins-list a { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; }
+  }
+
+  /* Cartão sobreposto à foto (Sobre e artigo em destaque de Insights) */
+  .tm-sobre-media { flex: 1 1 55%; min-width: 340px; position: relative; padding: 0 0 64px 40px; display: flex; }
+  .tm-sobre-media .tm-sobre-img-main { flex: 1; width: 100%; overflow: hidden; }
+  .tm-photo-card { position: absolute; left: 0; bottom: 0; width: min(58%, 360px); margin: 0; background: #F9F8F6; padding: 30px 32px; display: flex; flex-direction: column; gap: 18px; }
+  .tm-photo-card blockquote { margin: 0; }
+  .tm-photo-card blockquote p { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif; font-style: italic; font-weight: 500; font-size: 22px; line-height: 1.35; color: #1A1A1A; margin: 0; }
+  .tm-photo-card figcaption { display: flex; flex-direction: column; gap: 4px; }
+  .tm-photo-card figcaption b { font-family: 'Montserrat', 'Montserrat Fallback', sans-serif; font-size: 11px; letter-spacing: 0.2em; color: #1A1A1A; font-weight: 500; }
+  .tm-photo-card figcaption span { font-family: 'Newsreader', 'Newsreader Fallback', serif; font-size: 14.5px; color: #6D675F; }
+  .tm-ins-card { position: relative; margin: -110px 12% 0 0; background: #F9F8F6; padding: 30px 34px 32px; display: flex; flex-direction: column; gap: 14px; }
+  .tm-ins-more { align-self: flex-start; margin-top: 6px; font-family: 'Montserrat', 'Montserrat Fallback', sans-serif; font-size: 11.5px; letter-spacing: 0.15em; color: #1A1A1A; border-bottom: 1px solid #C5A059; padding-bottom: 4px; }
+  @media (max-width: 860px) {
+    .tm-sobre-media { flex-direction: column; padding: 0; min-width: 100%; }
+    .tm-sobre-media .tm-sobre-img-main { min-height: 380px; }
+    .tm-photo-card { position: relative; width: auto; margin: -56px 24px 0 24px; padding: 24px 24px 26px; }
+    .tm-ins-card { margin: -48px 16px 0 0; padding: 24px 22px 26px; }
   }
 
   /* Scroll-reveal */
@@ -351,20 +368,18 @@
         <p style="font-family:'Newsreader','Newsreader Fallback',serif; font-weight:300; font-size:17px; line-height:1.8; color:#4a4640; margin:0;">I work with a limited number of cases at a time. Not as a claim to exclusivity, but because due diligence, contract review, and registration follow-through demand attention that can't be split.</p>
 
         <a href="#methodology" class="tm-link-gold" style="display:inline-flex; align-items:center; gap:12px; align-self:flex-start; margin-top:8px; font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:12px; letter-spacing:0.2em; color:#1A1A1A; text-decoration:none; border-bottom:1px solid #1A1A1A; padding-bottom:4px; transition:color 0.3s ease, border-color 0.3s ease;">SEE THE METHODOLOGY <span>→</span></a>
-
-        <span style="font-family:'Montserrat','Montserrat Fallback',sans-serif; font-size:11.5px; letter-spacing:0.1em; color:#6D675F; margin-top:-6px;">OAB/CE 49.364 | Real Estate and Estate Law</span>
       </div>
 
-      <!-- Column 2: diptych 60% -->
-      <div style="flex:1 1 55%; min-width:340px; position:relative; padding-bottom:60px; padding-right:40px; display:flex;">
-        <div class="tm-sobre-img-main" style="flex:1; width:100%; overflow:hidden;">
+      <!-- Column 2: retrato com cartão sobreposto -->
+      <div class="tm-sobre-media">
+        <div class="tm-sobre-img-main">
           <img src="../assets/resSobrePrincipal.webp" alt="Portrait of attorney Talita Martins" style="width:100%; height:100%; object-fit:cover; display:block;" srcset="../assets/resSobrePrincipal-480.webp 480w, ../assets/resSobrePrincipal-800.webp 800w, ../assets/resSobrePrincipal.webp 1300w" sizes="(max-width: 860px) 100vw, 45vw" width="1300" height="1950" loading="lazy" decoding="async">
         </div>
-        <div style="position:absolute; right:0; bottom:0; width:42%; aspect-ratio:5/4; overflow:hidden; box-shadow:0 18px 40px -12px rgba(15,27,41,0.28); border:6px solid #ECE9E4;">
-          <img src="../assets/resSobreSecundaria.webp" alt="Abstract architectural detail" style="width:100%; height:100%; object-fit:cover; display:block;" srcset="../assets/resSobreSecundaria-480.webp 480w, ../assets/resSobreSecundaria.webp 1024w" sizes="(max-width: 860px) 42vw, 22vw" width="1024" height="1024" loading="lazy" decoding="async">
-        </div>
+        <figure class="tm-photo-card">
+          <blockquote><p>“Most legal problems in a real estate purchase could have been avoided.”</p></blockquote>
+          <figcaption><b>TALITA MARTINS</b><span>Lawyer · OAB/CE 49.364</span></figcaption>
+        </figure>
       </div>
-
     </div>
   </section>
 
@@ -446,9 +461,12 @@
     <div class="tm-ins-row">
       <a href="insights/due-diligence-terrenos-praia.html" class="tm-ins-feature">
         <div class="tm-ins-img"><img src="../assets/resInsight01.webp" alt="Editorial photo: dunes and beachfront land in Ceará" class="tm-img-zoom" srcset="../assets/resInsight01-480.webp 480w, ../assets/resInsight01-800.webp 800w, ../assets/resInsight01.webp 1448w" sizes="(max-width: 860px) 100vw, 55vw" width="1448" height="1086" loading="lazy" decoding="async"></div>
-        <div class="tm-ins-meta"><span>TITLE SECURITY</span><time datetime="2026-08-04">August 4, 2026</time></div>
-        <h3>Real Estate Due Diligence for Beachfront Land in Ceará: How to Mitigate Environmental and Title Risks.</h3>
-        <p>An in-depth look at checking marine-land boundaries, environmental permits, and the importance of a full title search before acquiring luxury coastal properties.</p>
+        <div class="tm-ins-card">
+          <div class="tm-ins-meta"><span>TITLE SECURITY</span><time datetime="2026-08-04">August 4, 2026</time></div>
+          <h3>Real Estate Due Diligence for Beachfront Land in Ceará: How to Mitigate Environmental and Title Risks.</h3>
+          <p>An in-depth look at checking marine-land boundaries, environmental permits, and the importance of a full title search before acquiring luxury coastal properties.</p>
+          <span class="tm-ins-more">READ THE ANALYSIS →</span>
+        </div>
       </a>
       <ul class="tm-ins-list">
         <li><a href="insights/aquisicao-imoveis-estrangeiros.html">
