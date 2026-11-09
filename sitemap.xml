@@ -193,4 +193,36 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://talitamartins.com/insights/comprar-imovel-prea-estrangeiros.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talitamartins.com/en/insights/comprar-imovel-prea-estrangeiros.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://talitamartins.com/insights/comprar-imovel-prea-estrangeiros.html"/>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://talitamartins.com/en/insights/comprar-imovel-prea-estrangeiros.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://talitamartins.com/insights/comprar-imovel-prea-estrangeiros.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talitamartins.com/en/insights/comprar-imovel-prea-estrangeiros.html"/>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://talitamartins.com/insights/cpf-para-estrangeiros.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talitamartins.com/en/insights/cpf-para-estrangeiros.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://talitamartins.com/insights/cpf-para-estrangeiros.html"/>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://talitamartins.com/en/insights/cpf-para-estrangeiros.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://talitamartins.com/insights/cpf-para-estrangeiros.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talitamartins.com/en/insights/cpf-para-estrangeiros.html"/>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
