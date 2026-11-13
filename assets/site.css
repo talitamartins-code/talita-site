@@ -157,12 +157,20 @@ p.body-copy { font-family: var(--font-body); font-weight: 400; font-size: 19px; 
 .bg-navy .btn-ghost { color: var(--bg-cream); border-color: var(--bg-cream); }
 .cta-row { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 12px; }
 
+/* Entre o celular e telas largas, o menu completo precisa caber numa linha nos três idiomas */
+@media (min-width: 1041px) and (max-width: 1240px) {
+  .site-header { gap: 18px; }
+  .site-nav { gap: 20px; }
+  .site-nav a { letter-spacing: 0.14em; }
+  .site-nav a:not(:last-child)::after { right: -11px; }
+}
+
 /* ---------- Content blocks ---------- */
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
-@media (max-width: 860px) {
+@media (max-width: 1040px) {
   .menu-toggle { display: flex; order: 2; }
   .lang-switch { order: 3; }
   .site-nav {

@@ -58,7 +58,7 @@
 <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=20261113">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=20261113b">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #F9F8F6; font-family: 'Newsreader', 'Newsreader Fallback', serif; overflow-x: hidden; }
@@ -115,6 +115,24 @@
     .tm-site-nav.is-open { display: flex !important; }
     .tm-site-nav a { width: 100%; padding: 14px 0; }
     .tm-nav-link:not(:last-child)::after { display: none; }
+  }
+
+  /* Menu completo só onde cabe numa linha nos três idiomas; abaixo disso, menu recolhido */
+  @media (max-width: 1040px) {
+    .tm-menu-toggle { display: flex !important; order: 2; }
+    .tm-lang-switch { order: 3; }
+    .tm-site-nav {
+      display: none !important; order: 5; width: 100%; flex-direction: column !important; align-items: flex-start !important; gap: 0 !important;
+      margin-top: 22px; padding-top: 18px; border-top: 1px solid #E4E1D8;
+    }
+    .tm-site-nav.is-open { display: flex !important; }
+    .tm-site-nav a { width: 100%; padding: 14px 0; }
+    .tm-nav-link:not(:last-child)::after { display: none; }
+  }
+  @media (min-width: 1041px) and (max-width: 1240px) {
+    .tm-site-nav { gap: 20px !important; }
+    .tm-nav-link { letter-spacing: 0.14em !important; }
+    .tm-nav-link:not(:last-child)::after { right: -11px; }
   }
 
   /* Aberturas de seção: rótulo, linha fina até a margem e título alinhado à esquerda */
@@ -500,18 +518,18 @@
             <h3>Aquisição de imóveis por estrangeiros no Brasil</h3>
           </div>
         </a></li>
-        <li><a href="insights/holding-familiar-patrimonial.html">
-          <div class="tm-ins-img"><img src="assets/resInsight03.webp" alt="Foto editorial: concreto e luz natural, arquitetura de luxo" class="tm-img-zoom" srcset="assets/resInsight03-200.webp 200w, assets/resInsight03.webp 1448w" sizes="(max-width: 480px) 72px, 96px" width="1448" height="1086" loading="lazy" decoding="async"></div>
+        <li><a href="insights/comprar-imovel-prea-estrangeiros.html">
+          <div class="tm-ins-img"><img src="assets/resInsightPrea.webp" alt="Letreiro do Preá sobre uma jangada na praia, ao entardecer" class="tm-img-zoom" srcset="assets/resInsightPrea-200.webp 200w, assets/resInsightPrea-480.webp 480w" sizes="(max-width: 480px) 72px, 96px" width="1536" height="1024" loading="lazy" decoding="async"></div>
           <div>
-            <div class="tm-ins-meta"><span>PLANEJAMENTO PATRIMONIAL</span><time datetime="2026-07-28">28 de julho de 2026</time></div>
-            <h3>Holding familiar na gestão de ativos de alto padrão</h3>
+            <div class="tm-ins-meta"><span>LITORAL CEARENSE</span><time datetime="2026-11-09">9 de novembro de 2026</time></div>
+            <h3>Comprar um imóvel no Preá: guia para compradores estrangeiros</h3>
           </div>
         </a></li>
-        <li><a href="insights/clausulas-contrato-compra-venda.html">
-          <div class="tm-ins-img"><img src="assets/resInsight05.webp" alt="Contrato de compra e venda de imóvel com caneta-tinteiro" class="tm-img-zoom" srcset="assets/resInsight05-200.webp 200w, assets/resInsight05.webp 1774w" sizes="(max-width: 480px) 72px, 96px" width="1774" height="887" loading="lazy" decoding="async"></div>
+        <li><a href="insights/cpf-para-estrangeiros.html">
+          <div class="tm-ins-img"><img src="assets/resInsightCpf.webp" alt="Passaporte, formulários e caneta dourada sobre a mesa" class="tm-img-zoom" srcset="assets/resInsightCpf-200.webp 200w, assets/resInsightCpf-480.webp 480w" sizes="(max-width: 480px) 72px, 96px" width="1448" height="1086" loading="lazy" decoding="async"></div>
           <div>
-            <div class="tm-ins-meta"><span>CONTRATOS</span><time datetime="2026-07-28">28 de julho de 2026</time></div>
-            <h3>Cláusulas que todo comprador deveria revisar antes de assinar</h3>
+            <div class="tm-ins-meta"><span>COMPRA POR ESTRANGEIROS</span><time datetime="2026-11-09">9 de novembro de 2026</time></div>
+            <h3>CPF para estrangeiros: como obter para comprar imóvel no Brasil</h3>
           </div>
         </a></li>
       </ul>
@@ -681,7 +699,7 @@
     });
   })();
 </script>
-<script src="assets/site.js?v=20261113"></script>
+<script src="assets/site.js?v=20261113b"></script>
 
 </body>
 </html>
