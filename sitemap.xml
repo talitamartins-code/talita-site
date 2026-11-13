@@ -225,4 +225,36 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://talitamartins.com/politica-de-privacidade.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talitamartins.com/en/politica-de-privacidade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://talitamartins.com/politica-de-privacidade.html"/>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://talitamartins.com/en/politica-de-privacidade.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://talitamartins.com/politica-de-privacidade.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talitamartins.com/en/politica-de-privacidade.html"/>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://talitamartins.com/termos-de-uso.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talitamartins.com/en/termos-de-uso.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://talitamartins.com/termos-de-uso.html"/>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://talitamartins.com/en/termos-de-uso.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://talitamartins.com/termos-de-uso.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talitamartins.com/en/termos-de-uso.html"/>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>

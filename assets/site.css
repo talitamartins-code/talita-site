@@ -255,6 +255,7 @@ p.body-copy { font-family: var(--font-body); font-weight: 400; font-size: 19px; 
 .article-body .sources-list li { font-size: 17px; }
 .article-body .article-note { font-size: 16px; line-height: 1.7; color: var(--muted); border-top: 1px solid var(--border); padding-top: 18px; margin-top: 8px; }
 
+.section.flush-top { padding-top: 8px; }
 ul.plain-list { margin: 16px 0 0; padding-left: 22px; }
 ul.plain-list li { font-family: var(--font-body); font-weight: 400; font-size: 19.5px; line-height: 1.85; color: var(--body-text); margin-bottom: 10px; }
 
