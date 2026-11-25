@@ -2,7 +2,7 @@
    O Analytics só é carregado depois que o visitante clica em "Aceitar".
    A escolha fica guardada no navegador; links com data-cookie-prefs reabrem o aviso. */
 (function () {
-  var GA_ID = 'G-PENDENTE';
+  var GA_ID = 'G-5TVB15V8CD';
   var KEY = 'tm-cookies';
   if (!/^G-[A-Z0-9]{4,}$/.test(GA_ID)) return;
 
