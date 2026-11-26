@@ -71,8 +71,18 @@
     var v = ler();
     if (v === 'sim') carregarGA(); else if (v !== 'nao') mostrar();
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('[data-cookie-prefs]');
-      if (a) { e.preventDefault(); mostrar(); }
+      if (!e.target.closest) return;
+      var a = e.target.closest('[data-cookie-prefs]');
+      if (a) { e.preventDefault(); mostrar(); return; }
+      /* Clique no WhatsApp vira o evento "contato_whatsapp" (só com consentimento) */
+      var w = e.target.closest('a[href*="wa.me/"]');
+      if (w && carregado && window.gtag) {
+        window.gtag('event', 'contato_whatsapp', {
+          pagina: location.pathname,
+          texto_link: (w.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100),
+          transport_type: 'beacon'
+        });
+      }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
