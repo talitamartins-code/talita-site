@@ -367,4 +367,38 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://talitamartins.com/insights/terra-rural-estrangeiros.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://talitamartins.com/insights/terra-rural-estrangeiros.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talitamartins.com/en/insights/terra-rural-estrangeiros.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://talitamartins.com/es/insights/terra-rural-estrangeiros.html"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://talitamartins.com/en/insights/terra-rural-estrangeiros.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://talitamartins.com/insights/terra-rural-estrangeiros.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talitamartins.com/en/insights/terra-rural-estrangeiros.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://talitamartins.com/es/insights/terra-rural-estrangeiros.html"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://talitamartins.com/es/insights/terra-rural-estrangeiros.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://talitamartins.com/insights/terra-rural-estrangeiros.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://talitamartins.com/en/insights/terra-rural-estrangeiros.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://talitamartins.com/es/insights/terra-rural-estrangeiros.html"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://talitamartins.com/insights/itbi-fortaleza.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://talitamartins.com/insights/itbi-fortaleza.html"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
